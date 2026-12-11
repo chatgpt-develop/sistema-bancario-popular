@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Colores y tipografía del proyecto. Se usan como clases normales de Tailwind:
+   bg-primario, text-primario-oscuro, border-exito, font-sans... */
+@theme {
+  --color-primario: #0b5394;
+  --color-primario-oscuro: #073763;
+  --color-secundario: #f1c232;
+  --color-exito: #16a34a;
+  --color-error: #dc2626;
+  --color-advertencia: #f59e0b;
+  --color-fondo: #f5f7fa;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fondo text-slate-800 font-sans antialiased;
+  }
+}

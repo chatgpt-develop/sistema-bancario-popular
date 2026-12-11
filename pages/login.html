@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión | Banco Raíz</title>
+</head>
+<body>
+  <header>
+    <h1>Banco Raíz</h1>
+    <nav>
+      <a href="./register.html">Crear cuenta</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Iniciar sesión</h2>
+      <p>Ingresa tus credenciales para acceder a tu cuenta.</p>
+
+      <!-- Avance visual de BANK-10 (sin lógica todavía) -->
+      <form id="login-form">
+        <div>
+          <label for="login-identificador">Documento o correo electrónico</label>
+          <input
+            type="text"
+            id="login-identificador"
+            name="identificador"
+            placeholder="Documento o correo"
+          />
+        </div>
+
+        <div>
+          <label for="login-password">Contraseña</label>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            placeholder="Ingresa tu contraseña"
+          />
+        </div>
+
+        <div>
+          <button type="submit">Ingresar</button>
+        </div>
+      </form>
+
+      <p>
+        ¿Aún no tienes cuenta?
+        <a href="./register.html">Regístrate aquí</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

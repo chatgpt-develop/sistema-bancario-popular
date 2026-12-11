@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Prototipo académico de banca digital desarrollado con HTML5, Tailwind CSS, JavaScript y JSON Server.",
   "scripts": {
-    "server": "json-server --watch db.json --port 3000"
+    "server": "json-server --watch db.js --port 3000"
   },
   "repository": {
     "type": "git",

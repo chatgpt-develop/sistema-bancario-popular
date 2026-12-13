@@ -1,21 +1,16 @@
 # Guía de marca de Banco Raíz
 
-Usamos **Banco Raíz**, el nombre que ya aparece en la pantalla de inicio de sesión. El nombre del repositorio sigue siendo sistema-bancario-popular. Queda pendiente confirmar con el equipo el banco de referencia y la aprobación de esta guía.
+La página de Banco Popular de Colombia, compartida como captura de referencia por el equipo, inspira la combinación de azul petróleo, verde vivo, naranja y superficies claras. Banco Raíz utiliza un monograma propio con la letra «R» junto al nombre de la aplicación.
 
-| Uso | Color | Aplicación |
+| Color | Valor | Uso |
 | --- | --- | --- |
-| Primario | `#0B5394` | Enlaces, foco visible y acciones de marca |
-| Primario oscuro | `#073763` | Encabezado, tarjeta de saldo y texto de acciones |
-| Acento | `#F1C232` | Monograma y subrayado de la página activa |
-| Fondo | `#F5F7FA` | Fondo de la aplicación |
-| Superficie | `#FFFFFF` | Tarjetas, controles y tabla |
-| Ingresos | `#166534` | Importe positivo con el texto «Ingreso» |
-| Egresos | `#A51B2B` | Importe negativo con el texto «Egreso» |
-| Avisos | `#854D0E` sobre `#FEF3C7` | Estado «Bloqueada» |
+| Azul petróleo | `#104F61` | Encabezado y foco de teclado |
+| Azul petróleo oscuro | `#0B3540` | Texto principal y panel de saldo |
+| Verde vivo | `#2BD600` | Monograma y acento del panel de saldo |
+| Naranja | `#FF9B32` | Indicador de navegación activa y foco sobre el encabezado oscuro |
+| Gris claro | `#F4F8F8` | Fondo de la aplicación |
+| Blanco | `#FFFFFF` | Superficies de tarjetas y texto sobre azul oscuro |
 
-La tipografía principal es Inter si está instalada, con la pila de fuentes del sistema como respaldo. El archivo común `css/styles.css` declara la paleta principal en `@theme` para usar clases Tailwind como `bg-primario-oscuro`, `text-primario` y `font-sans`. Los componentes de banca personal reutilizan esos colores y definen tonos semánticos para texto dentro de `.finanzas`.
+El verde y el naranja se aplican como acentos. Para texto sobre esos colores, usa el azul petróleo oscuro. Mantén las etiquetas visibles y un indicador de foco al navegar con el teclado.
 
-La marca combina un monograma «R» en azul oscuro sobre amarillo y el nombre Banco Raíz. El nombre visible identifica el destino del enlace. Conserva esa composición al reutilizar el encabezado en otros módulos.
-
-En móvil, permite que la navegación, las tarjetas y los filtros cambien de fila. La región de la tabla tiene desplazamiento horizontal propio y admite foco de teclado. Mantén las etiquetas de los controles visibles y acompaña los colores de estado con texto.
-
+La tipografía es Inter cuando está instalada, con la fuente del sistema como alternativa. Los colores y la tipografía se centralizan en `css/styles.css` mediante `@theme` de Tailwind. Usa clases como `bg-primario`, `bg-acento` y `text-primario-oscuro` para reutilizar la paleta.

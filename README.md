@@ -1,6 +1,13 @@
 # sistema-bancario-popular
+
 Prototipo académico de banca digital desarrollado con HTML5, Tailwind CSS, JavaScript y JSON Server.
 
-## Dashboard e historial
+## Identidad visual
 
-Consulta la [guía de marca](docs/guia-marca.md) y el [procedimiento de pruebas](docs/pruebas-dashboard-historial.md) para iniciar estas pantallas con datos ficticios y validar los módulos.
+Banco Raíz se inspira en la página de Banco Popular de Colombia. El azul petróleo (`#104F61`) identifica el encabezado y su variante oscura (`#0B3540`) se usa para el texto principal y el panel de saldo. El verde vivo (`#2BD600`) destaca el monograma y el saldo. El naranja (`#FF9B32`) marca la navegación activa. Las tarjetas blancas se apoyan sobre un fondo gris claro (`#F4F8F8`).
+
+La interfaz usa Inter cuando está instalada y recurre a la fuente del sistema en los demás casos. La marca del proyecto combina una «R» y el nombre Banco Raíz. La paleta y la tipografía se comparten desde [css/styles.css](css/styles.css). Consulta la [guía de marca](docs/guia-marca.md) para aplicar los colores, el foco de teclado y el monograma en otras pantallas.
+
+## Dashboard de Sprint 1
+
+En PowerShell, ejecuta `npm.cmd ci` si aún faltan dependencias y luego `npm.cmd run dev`. Abre [la maqueta del dashboard](http://localhost:5173/pages/dashboard.html). La maqueta muestra un saludo y saldos ilustrativos. Puedes revisarla con Vite sin iniciar JSON Server.

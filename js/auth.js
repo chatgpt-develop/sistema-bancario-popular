@@ -1,5 +1,5 @@
 import { crearUsuario, obtenerUsuarios } from "./api.js";
-import { alerta, mostrarError, mostrarExito } from "./ui.js";
+import { alerta, confirmar, mostrarError, mostrarExito } from "./ui.js";
 
 export const SESSION_KEY = "banco_raiz_sesion";
 
@@ -89,6 +89,26 @@ export function redirigirSiAutenticado(rutaDestino = resolverRutaPagina("dashboa
     return true;
   }
   return false;
+}
+
+/** Solicita confirmación, elimina la sesión y redirige al login (BANK-13). */
+export async function cerrarSesion({
+  rutaLogin = resolverRutaPagina("login.html"),
+  pedirConfirmacion = confirmar,
+  notificarCierre = mostrarExito
+} = {}) {
+  const aceptado = await pedirConfirmacion(
+    "Se cerrará tu sesión actual en Banco Raíz.",
+    "¿Cerrar sesión?",
+    "Sí, cerrar sesión"
+  );
+
+  if (!aceptado) return false;
+
+  eliminarSesion();
+  await notificarCierre("Tu sesión se ha cerrado correctamente.", "Sesión cerrada");
+  window.location.replace(rutaLogin);
+  return true;
 }
 
 /**
@@ -362,6 +382,13 @@ function inicializarPaginaInterna(sesion) {
   const saludo = document.getElementById("saludo");
   if (saludo && sesion?.nombre) {
     saludo.textContent = `Hola, ${sesion.nombre}`;
+  }
+
+  for (const boton of document.querySelectorAll("[data-logout], #btn-logout")) {
+    boton.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      cerrarSesion();
+    });
   }
 }
 

@@ -1,53 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Iniciar Sesión | Banco Raíz</title>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/auth.js"></script>
 </head>
-<body>
-  <header>
-    <h1>Banco Raíz</h1>
-    <nav>
-      <a href="./register.html">Crear cuenta</a>
-    </nav>
+<body class="finanzas min-h-screen flex flex-col">
+  <a class="fin-salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="fin-barra">
+    <div class="fin-contenedor fin-barra-interior">
+      <a class="fin-marca" href="./login.html">
+        <span class="fin-logo" aria-hidden="true">R</span>
+        Banco Raíz
+      </a>
+      <nav aria-label="Acceso">
+        <a href="./registro.html">Crear cuenta</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Iniciar sesión</h2>
-      <p>Ingresa tus credenciales para acceder a tu cuenta.</p>
+  <main class="fin-contenedor fin-principal flex-1 flex items-center justify-center" id="contenido">
+    <section class="w-full max-w-md bg-white border border-[#d5e1e3] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <h1 class="!text-2xl !mb-1">Iniciar sesión</h1>
+      <p class="text-sm text-slate-600 mb-6">Ingresa tu documento o correo electrónico para acceder a tu cuenta.</p>
 
-      <!-- Avance visual de BANK-10 (sin lógica todavía) -->
-      <form id="login-form">
+      <form id="login-form" class="space-y-4" novalidate>
         <div>
-          <label for="login-identificador">Documento o correo electrónico</label>
+          <label for="login-identificador" class="block text-sm font-semibold mb-1">
+            Documento o correo electrónico
+          </label>
           <input
             type="text"
             id="login-identificador"
             name="identificador"
-            placeholder="Documento o correo"
+            autocomplete="username"
+            placeholder="Ej. 1020304050 o nombre@correo.com"
+            required
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
         <div>
-          <label for="login-password">Contraseña</label>
+          <label for="login-password" class="block text-sm font-semibold mb-1">Contraseña</label>
           <input
             type="password"
             id="login-password"
             name="password"
+            autocomplete="current-password"
             placeholder="Ingresa tu contraseña"
+            required
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
-        <div>
-          <button type="submit">Ingresar</button>
+        <div class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            id="login-recordar"
+            name="recordar"
+            checked
+            class="h-4 w-4 rounded border-slate-300 accent-primario"
+          />
+          <label for="login-recordar" class="text-sm text-slate-700 cursor-pointer">
+            Mantener sesión iniciada
+          </label>
         </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-primario px-4 py-2.5 text-sm font-bold text-white hover:bg-primario-oscuro transition-colors cursor-pointer"
+        >
+          Ingresar
+        </button>
       </form>
 
-      <p>
+      <p class="mt-4 text-center text-sm text-slate-600">
         ¿Aún no tienes cuenta?
-        <a href="./register.html">Regístrate aquí</a>
+        <a href="./registro.html" class="font-semibold text-primario hover:underline">Regístrate aquí</a>
       </p>
     </section>
   </main>

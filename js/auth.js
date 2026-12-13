@@ -3,6 +3,7 @@ import { alerta, mostrarError, mostrarExito } from "./ui.js";
 
 export const SESSION_KEY = "banco_raiz_sesion";
 
+const PAGINAS_PUBLICAS = new Set(["login.html", "register.html"]);
 const REGEX_NOMBRE = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_TELEFONO = /^\d{7,10}$/;
@@ -58,6 +59,36 @@ export function eliminarSesion() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(SESSION_KEY);
   window.sessionStorage.removeItem(SESSION_KEY);
+}
+
+function obtenerNombrePagina(pathname = window.location.pathname) {
+  const segmento = pathname.split("/").filter(Boolean).pop() ?? "";
+  return segmento.toLowerCase();
+}
+
+function resolverRutaPagina(archivo) {
+  const enCarpetaPages = window.location.pathname.includes("/pages/");
+  return enCarpetaPages ? `./${archivo}` : `./pages/${archivo}`;
+}
+
+/** Impide el acceso a páginas internas cuando no existe una sesión activa (BANK-12). */
+export function protegerRuta(rutaLogin = resolverRutaPagina("login.html")) {
+  const sesion = obtenerSesion();
+  if (!sesion) {
+    window.location.replace(rutaLogin);
+    return null;
+  }
+  return sesion;
+}
+
+/** Redirige al dashboard si ya existe una sesión activa en login o registro (BANK-12). */
+export function redirigirSiAutenticado(rutaDestino = resolverRutaPagina("dashboard.html")) {
+  const sesion = obtenerSesion();
+  if (sesion) {
+    window.location.replace(rutaDestino);
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -327,6 +358,13 @@ function inicializarLogin(form) {
   });
 }
 
+function inicializarPaginaInterna(sesion) {
+  const saludo = document.getElementById("saludo");
+  if (saludo && sesion?.nombre) {
+    saludo.textContent = `Hola, ${sesion.nombre}`;
+  }
+}
+
 function cuandoEsteListo(fn) {
   if (typeof document === "undefined") return;
   if (document.readyState === "loading") {
@@ -336,10 +374,26 @@ function cuandoEsteListo(fn) {
   }
 }
 
-cuandoEsteListo(() => {
-  const registerForm = document.getElementById("register-form");
-  if (registerForm) inicializarRegistro(registerForm);
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  const paginaActual = obtenerNombrePagina();
 
-  const loginForm = document.getElementById("login-form");
-  if (loginForm) inicializarLogin(loginForm);
-});
+  if (PAGINAS_PUBLICAS.has(paginaActual)) {
+    const yaAutenticado = redirigirSiAutenticado();
+    if (!yaAutenticado) {
+      cuandoEsteListo(() => {
+        const registerForm = document.getElementById("register-form");
+        if (registerForm) inicializarRegistro(registerForm);
+
+        const loginForm = document.getElementById("login-form");
+        if (loginForm) inicializarLogin(loginForm);
+      });
+    }
+  } else {
+    const sesion = protegerRuta();
+    if (sesion) {
+      cuandoEsteListo(() => {
+        inicializarPaginaInterna(sesion);
+      });
+    }
+  }
+}

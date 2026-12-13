@@ -1,13 +1,98 @@
 import { crearUsuario, obtenerUsuarios } from "./api.js";
-import { mostrarError, mostrarExito } from "./ui.js";
+import { alerta, mostrarError, mostrarExito } from "./ui.js";
 
 const REGEX_NOMBRE = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_TELEFONO = /^\d{7,10}$/;
 const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
-/** Valida campos obligatorios y formatos del formulario de registro (BANK-8). */
-export function validarCamposRegistro(datos) {
+/**
+ * Calcula la edad considerando año, mes y día sin problemas de zona horaria (BANK-9).
+ * @param {string} fechaNacimiento Formato "AAAA-MM-DD"
+ * @param {Date} [fechaReferencia]
+ */
+export function calcularEdad(fechaNacimiento, fechaReferencia = new Date()) {
+  if (typeof fechaNacimiento !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(fechaNacimiento.trim())) {
+    return { valida: false, esFutura: false, edad: null };
+  }
+
+  const [anio, mes, dia] = fechaNacimiento.trim().split("-").map(Number);
+  const fechaObj = new Date(anio, mes - 1, dia);
+  const esCalendarioValido =
+    fechaObj.getFullYear() === anio &&
+    fechaObj.getMonth() === mes - 1 &&
+    fechaObj.getDate() === dia;
+
+  if (!esCalendarioValido) {
+    return { valida: false, esFutura: false, edad: null };
+  }
+
+  const hoyAnio = fechaReferencia.getFullYear();
+  const hoyMes = fechaReferencia.getMonth() + 1;
+  const hoyDia = fechaReferencia.getDate();
+
+  const esFutura =
+    anio > hoyAnio ||
+    (anio === hoyAnio && (mes > hoyMes || (mes === hoyMes && dia > hoyDia)));
+
+  if (esFutura) {
+    return { valida: false, esFutura: true, edad: null };
+  }
+
+  let edad = hoyAnio - anio;
+  if (hoyMes < mes || (hoyMes === mes && hoyDia < dia)) {
+    edad -= 1;
+  }
+
+  return { valida: true, esFutura: false, edad };
+}
+
+/** Valida que la fecha de nacimiento no sea futura y corresponda a un mayor de 18 años (BANK-9). */
+export function validarMayoriaEdad(fechaNacimiento, fechaReferencia = new Date()) {
+  if (!fechaNacimiento || !String(fechaNacimiento).trim()) {
+    return {
+      valido: false,
+      codigo: "REQUERIDA",
+      edad: null,
+      mensaje: "La fecha de nacimiento es obligatoria."
+    };
+  }
+
+  const resultado = calcularEdad(fechaNacimiento, fechaReferencia);
+
+  if (resultado.esFutura) {
+    return {
+      valido: false,
+      codigo: "FECHA_FUTURA",
+      edad: null,
+      mensaje: "La fecha de nacimiento no puede ser una fecha futura."
+    };
+  }
+
+  if (!resultado.valida || resultado.edad > 120) {
+    return {
+      valido: false,
+      codigo: "FECHA_INVALIDA",
+      edad: null,
+      mensaje: "Ingresa una fecha de nacimiento válida."
+    };
+  }
+
+  if (resultado.edad < 18) {
+    return {
+      valido: false,
+      codigo: "MENOR_DE_EDAD",
+      edad: resultado.edad,
+      mensaje:
+        "No puedes registrarte en línea siendo menor de 18 años. Por favor, acude a la oficina más cercana de Banco Raíz con tu representante legal."
+    };
+  }
+
+  return { valido: true, codigo: "OK", edad: resultado.edad, mensaje: "" };
+}
+
+/** Valida campos obligatorios y formatos del formulario de registro (BANK-8 y BANK-9). */
+export function validarCamposRegistro(datos, fechaReferencia = new Date()) {
   const nombre = String(datos.nombre ?? "").trim();
   const apellido = String(datos.apellido ?? "").trim();
   const tipoDocumento = String(datos.tipoDocumento ?? "").trim();
@@ -38,8 +123,9 @@ export function validarCamposRegistro(datos) {
     return { valido: false, error: "Ingresa un número de documento válido (entre 6 y 15 caracteres)." };
   }
 
-  if (!fechaNacimiento) {
-    return { valido: false, error: "La fecha de nacimiento es obligatoria." };
+  const validacionEdad = validarMayoriaEdad(fechaNacimiento, fechaReferencia);
+  if (!validacionEdad.valido) {
+    return { valido: false, codigo: validacionEdad.codigo, error: validacionEdad.mensaje };
   }
 
   if (!email || !REGEX_EMAIL.test(email)) {
@@ -89,6 +175,15 @@ function inicializarRegistro(form) {
     });
 
     if (!validacion.valido) {
+      if (validacion.codigo === "MENOR_DE_EDAD") {
+        await alerta.fire({
+          icon: "warning",
+          title: "Registro exclusivo para mayores de edad",
+          text: validacion.error,
+          confirmButtonText: "Entendido"
+        });
+        return;
+      }
       await mostrarError(validacion.error, "Datos inválidos");
       return;
     }

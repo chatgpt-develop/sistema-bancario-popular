@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
-/* Colores y tipografía del proyecto. Se usan como clases normales de Tailwind:
-   bg-primario, text-primario-oscuro, border-exito, font-sans... */
 @theme {
-  --color-primario: #0b5394;
-  --color-primario-oscuro: #073763;
-  --color-secundario: #f1c232;
-  --color-exito: #16a34a;
-  --color-error: #dc2626;
-  --color-advertencia: #f59e0b;
-  --color-fondo: #f5f7fa;
-
+  --color-primario: #104f61;
+  --color-primario-oscuro: #0b3540;
+  --color-secundario: #ff9b32;
+  --color-acento: #2bd600;
+  --color-exito: #146b28;
+  --color-error: #b91c1c;
+  --color-advertencia: #a54e00;
+  --color-fondo: #f4f8f8;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -18,4 +16,62 @@
   body {
     @apply bg-fondo text-slate-800 font-sans antialiased;
   }
+}
+
+@layer components {
+  .finanzas { color: var(--color-primario-oscuro); }
+  .finanzas :focus-visible { outline: 3px solid var(--color-primario); outline-offset: 3px; }
+  .fin-salto { position: absolute; top: .5rem; left: .5rem; z-index: 2; padding: .6rem; background: white; }
+  .fin-salto:not(:focus) { clip-path: inset(50%); }
+  .fin-contenedor { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+  .fin-barra { background: var(--color-primario); color: white; }
+  .fin-barra :focus-visible { outline-color: var(--color-secundario); }
+  .fin-barra-interior, .fin-marca {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+  .fin-barra-interior { justify-content: space-between; padding-block: .8rem; }
+  .fin-barra nav a { display: inline-block; padding: .5rem .25rem; border-bottom: 2px solid var(--color-secundario); }
+  .fin-marca { font-weight: 750; font-size: 1.125rem; }
+  .fin-logo {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border-radius: .55rem;
+    background: var(--color-acento);
+    color: var(--color-primario-oscuro);
+    font-weight: 850;
+  }
+
+  .fin-principal { padding-block: clamp(1.25rem, 5vw, 3.25rem); }
+  .fin-aviso { margin-bottom: .35rem; color: #425c65; font-size: .875rem; }
+  .finanzas h1 { margin-bottom: 1.15rem; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 750; letter-spacing: -.035em; }
+  .finanzas h2 { font-size: 1.125rem; font-weight: 700; }
+  .finanzas h3 { font-weight: 700; }
+  .fin-saldo, .fin-cuenta, .fin-movimientos {
+    min-width: 0;
+    border-radius: 1rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+  .fin-saldo { background: var(--color-primario-oscuro); color: white; border-left: .35rem solid var(--color-acento); }
+  .fin-saldo p {
+    margin-top: .5rem;
+    font-size: clamp(1.5rem, 5vw, 2.6rem);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+  .fin-cuentas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+  .fin-cuenta, .fin-movimientos { background: white; border: 1px solid #d5e1e3; }
+  .fin-numero, .fin-movimientos { color: #425c65; }
+  .fin-numero { margin-block: .35rem; }
+  .fin-cuenta-saldo { font-size: 1.15rem; font-weight: 750; }
+  .fin-seccion { margin-top: 1.6rem; }
+  .fin-seccion > h2 { margin-bottom: .65rem; }
 }

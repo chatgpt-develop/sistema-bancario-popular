@@ -1,100 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registro | Banco Raíz</title>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/auth.js"></script>
 </head>
-<body>
-  <header>
-    <h1>Banco Raíz</h1>
-    <nav>
-      <a href="./login.html">Iniciar sesión</a>
-    </nav>
+<body class="finanzas min-h-screen flex flex-col">
+  <a class="fin-salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="fin-barra">
+    <div class="fin-contenedor fin-barra-interior">
+      <a class="fin-marca" href="./login.html">
+        <span class="fin-logo" aria-hidden="true">R</span>
+        Banco Raíz
+      </a>
+      <nav aria-label="Acceso">
+        <a href="./login.html">Iniciar sesión</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Crear cuenta</h2>
-      <p>Completa tus datos personales para registrarte.</p>
+  <main class="fin-contenedor fin-principal flex-1 flex items-center justify-center" id="contenido">
+    <section class="w-full max-w-xl bg-white border border-[#d5e1e3] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <h1 class="!text-2xl !mb-1">Crear cuenta</h1>
+      <p class="text-sm text-slate-600 mb-6">Completa tus datos personales para registrarte.</p>
 
-      <form id="register-form">
-        <div>
-          <label for="nombre">Nombre completo</label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            placeholder="Ej. Laura Sofía Martínez"
-          />
+      <form id="register-form" class="space-y-4" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="nombre" class="block text-sm font-semibold mb-1">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej. Laura Sofía"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="apellido" class="block text-sm font-semibold mb-1">Apellido</label>
+            <input
+              type="text"
+              id="apellido"
+              name="apellido"
+              placeholder="Ej. Martínez"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="tipoDocumento" class="block text-sm font-semibold mb-1">Tipo de documento</label>
+            <select
+              id="tipoDocumento"
+              name="tipoDocumento"
+              required
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            >
+              <option value="CC">Cédula de Ciudadanía (CC)</option>
+              <option value="CE">Cédula de Extranjería (CE)</option>
+              <option value="PPT">Permiso por Protección Temporal (PPT)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="numeroDocumento" class="block text-sm font-semibold mb-1">Número de documento</label>
+            <input
+              type="text"
+              id="numeroDocumento"
+              name="numeroDocumento"
+              placeholder="1020304050"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fechaNacimiento" class="block text-sm font-semibold mb-1">Fecha de nacimiento</label>
+            <input
+              type="date"
+              id="fechaNacimiento"
+              name="fechaNacimiento"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="telefono" class="block text-sm font-semibold mb-1">Teléfono</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="3001234567"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
         </div>
 
         <div>
-          <label for="tipoDocumento">Tipo de documento</label>
-          <select id="tipoDocumento" name="tipoDocumento">
-            <option value="CC">Cédula de Ciudadanía (CC)</option>
-            <option value="CE">Cédula de Extranjería (CE)</option>
-            <option value="PPT">Permiso por Protección Temporal (PPT)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="documento">Número de documento</label>
-          <input
-            type="text"
-            id="documento"
-            name="documento"
-            placeholder="1020304050"
-          />
-        </div>
-
-        <div>
-          <label for="fechaNacimiento">Fecha de nacimiento</label>
-          <input
-            type="date"
-            id="fechaNacimiento"
-            name="fechaNacimiento"
-          />
-        </div>
-
-        <div>
-          <label for="correo">Correo electrónico</label>
+          <label for="email" class="block text-sm font-semibold mb-1">Correo electrónico</label>
           <input
             type="email"
-            id="correo"
-            name="correo"
+            id="email"
+            name="email"
             placeholder="nombre@correo.com"
+            required
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
         <div>
-          <label for="telefono">Teléfono</label>
-          <input
-            type="tel"
-            id="telefono"
-            name="telefono"
-            placeholder="3001234567"
-          />
-        </div>
-
-        <div>
-          <label for="password">Contraseña</label>
+          <label for="password" class="block text-sm font-semibold mb-1">Contraseña</label>
           <input
             type="password"
             id="password"
             name="password"
-            placeholder="Ingresa tu contraseña"
+            placeholder="Mínimo 8 caracteres, mayúscula y número"
+            required
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
-        <div>
-          <button type="submit">Crear cuenta</button>
-        </div>
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-primario px-4 py-2.5 text-sm font-bold text-white hover:bg-primario-oscuro transition-colors cursor-pointer"
+        >
+          Crear cuenta
+        </button>
       </form>
 
-      <p>
+      <p class="mt-4 text-center text-sm text-slate-600">
         ¿Ya tienes una cuenta?
-        <a href="./login.html">Iniciar sesión</a>
+        <a href="./login.html" class="font-semibold text-primario hover:underline">Iniciar sesión</a>
       </p>
     </section>
   </main>

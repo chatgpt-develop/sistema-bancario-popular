@@ -1,115 +1,27 @@
 import { crearUsuario, obtenerUsuarios } from "./api.js";
-import { alerta, confirmar, mostrarError, mostrarExito } from "./ui.js";
+import { alerta, mostrarError, mostrarExito } from "./ui.js";
+import { guardarSesion, redirigirSiAutenticado } from "./session.js";
 
-export const SESSION_KEY = "banco_raiz_sesion";
+export {
+  SESSION_KEY,
+  sanitizarUsuario,
+  guardarSesion,
+  obtenerSesion,
+  estaAutenticado,
+  eliminarSesion,
+  protegerRuta,
+  redirigirSiAutenticado,
+  cerrarSesion
+} from "./session.js";
 
-const PAGINAS_PUBLICAS = new Set(["login.html", "register.html"]);
 const REGEX_NOMBRE = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_TELEFONO = /^\d{7,10}$/;
 const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
-/** Elimina datos sensibles antes de almacenar la sesión en el navegador (BANK-11). */
-export function sanitizarUsuario(usuario) {
-  const { password, ...datosPublicos } = usuario;
-  return {
-    ...datosPublicos,
-    inicioSesion: new Date().toISOString()
-  };
-}
-
-/** Guarda la sesión en localStorage (recordar=true) o sessionStorage (recordar=false) (BANK-11). */
-export function guardarSesion(usuario, recordar = true) {
-  eliminarSesion();
-  const sesion = sanitizarUsuario(usuario);
-  const almacenamiento = recordar ? window.localStorage : window.sessionStorage;
-  almacenamiento.setItem(SESSION_KEY, JSON.stringify(sesion));
-  return sesion;
-}
-
-/** Obtiene la sesión activa desde localStorage o sessionStorage (BANK-11). */
-export function obtenerSesion() {
-  if (typeof window === "undefined") return null;
-
-  const crudo =
-    window.localStorage.getItem(SESSION_KEY) ??
-    window.sessionStorage.getItem(SESSION_KEY);
-
-  if (!crudo) return null;
-
-  try {
-    const sesion = JSON.parse(crudo);
-    if (!sesion || typeof sesion !== "object" || !sesion.id || !sesion.email) {
-      eliminarSesion();
-      return null;
-    }
-    return sesion;
-  } catch {
-    eliminarSesion();
-    return null;
-  }
-}
-
-export function estaAutenticado() {
-  return Boolean(obtenerSesion());
-}
-
-/** Elimina la sesión almacenada en ambos storages (BANK-11). */
-export function eliminarSesion() {
-  if (typeof window === "undefined") return;
-  window.localStorage.removeItem(SESSION_KEY);
-  window.sessionStorage.removeItem(SESSION_KEY);
-}
-
-function obtenerNombrePagina(pathname = window.location.pathname) {
-  const segmento = pathname.split("/").filter(Boolean).pop() ?? "";
-  return segmento.toLowerCase();
-}
-
-function resolverRutaPagina(archivo) {
-  const enCarpetaPages = window.location.pathname.includes("/pages/");
-  return enCarpetaPages ? `./${archivo}` : `./pages/${archivo}`;
-}
-
-/** Impide el acceso a páginas internas cuando no existe una sesión activa (BANK-12). */
-export function protegerRuta(rutaLogin = resolverRutaPagina("login.html")) {
-  const sesion = obtenerSesion();
-  if (!sesion) {
-    window.location.replace(rutaLogin);
-    return null;
-  }
-  return sesion;
-}
-
-/** Redirige al dashboard si ya existe una sesión activa en login o registro (BANK-12). */
-export function redirigirSiAutenticado(rutaDestino = resolverRutaPagina("dashboard.html")) {
-  const sesion = obtenerSesion();
-  if (sesion) {
-    window.location.replace(rutaDestino);
-    return true;
-  }
-  return false;
-}
-
-/** Solicita confirmación, elimina la sesión y redirige al login (BANK-13). */
-export async function cerrarSesion({
-  rutaLogin = resolverRutaPagina("login.html"),
-  pedirConfirmacion = confirmar,
-  notificarCierre = mostrarExito
-} = {}) {
-  const aceptado = await pedirConfirmacion(
-    "Se cerrará tu sesión actual en Banco Raíz.",
-    "¿Cerrar sesión?",
-    "Sí, cerrar sesión"
-  );
-
-  if (!aceptado) return false;
-
-  eliminarSesion();
-  await notificarCierre("Tu sesión se ha cerrado correctamente.", "Sesión cerrada");
-  window.location.replace(rutaLogin);
-  return true;
-}
+/* ==========================================================================
+   VALIDACIÓN DE EDAD Y REGISTRO (BANK-8 y BANK-9)
+   ========================================================================== */
 
 /**
  * Calcula la edad considerando año, mes y día sin problemas de zona horaria (BANK-9).
@@ -323,6 +235,10 @@ function inicializarRegistro(form) {
   });
 }
 
+/* ==========================================================================
+   INICIO DE SESIÓN (BANK-10)
+   ========================================================================== */
+
 /** Valida credenciales contra la lista de usuarios de JSON Server (BANK-10). */
 export function validarCredenciales(identificador, password, usuarios) {
   const idLimpio = String(identificador ?? "").trim();
@@ -378,20 +294,6 @@ function inicializarLogin(form) {
   });
 }
 
-function inicializarPaginaInterna(sesion) {
-  const saludo = document.getElementById("saludo");
-  if (saludo && sesion?.nombre) {
-    saludo.textContent = `Hola, ${sesion.nombre}`;
-  }
-
-  for (const boton of document.querySelectorAll("[data-logout], #btn-logout")) {
-    boton.addEventListener("click", (evento) => {
-      evento.preventDefault();
-      cerrarSesion();
-    });
-  }
-}
-
 function cuandoEsteListo(fn) {
   if (typeof document === "undefined") return;
   if (document.readyState === "loading") {
@@ -402,25 +304,14 @@ function cuandoEsteListo(fn) {
 }
 
 if (typeof window !== "undefined" && typeof document !== "undefined") {
-  const paginaActual = obtenerNombrePagina();
+  const yaAutenticado = redirigirSiAutenticado();
+  if (!yaAutenticado) {
+    cuandoEsteListo(() => {
+      const registerForm = document.getElementById("register-form");
+      if (registerForm) inicializarRegistro(registerForm);
 
-  if (PAGINAS_PUBLICAS.has(paginaActual)) {
-    const yaAutenticado = redirigirSiAutenticado();
-    if (!yaAutenticado) {
-      cuandoEsteListo(() => {
-        const registerForm = document.getElementById("register-form");
-        if (registerForm) inicializarRegistro(registerForm);
-
-        const loginForm = document.getElementById("login-form");
-        if (loginForm) inicializarLogin(loginForm);
-      });
-    }
-  } else {
-    const sesion = protegerRuta();
-    if (sesion) {
-      cuandoEsteListo(() => {
-        inicializarPaginaInterna(sesion);
-      });
-    }
+      const loginForm = document.getElementById("login-form");
+      if (loginForm) inicializarLogin(loginForm);
+    });
   }
 }

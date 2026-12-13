@@ -218,6 +218,59 @@ function inicializarRegistro(form) {
   });
 }
 
+/** Valida credenciales contra la lista de usuarios de JSON Server (BANK-10). */
+export function validarCredenciales(identificador, password, usuarios) {
+  const idLimpio = String(identificador ?? "").trim();
+  const idEmail = idLimpio.toLowerCase();
+  const clave = String(password ?? "");
+
+  if (!idLimpio || !clave) return null;
+
+  return (
+    usuarios.find((u) => {
+      const coincideEmail = String(u.email ?? "").trim().toLowerCase() === idEmail;
+      const coincideDocumento = String(u.numeroDocumento ?? "").trim() === idLimpio;
+      return (coincideEmail || coincideDocumento) && u.password === clave;
+    }) ?? null
+  );
+}
+
+function inicializarLogin(form) {
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    const formData = new FormData(form);
+    const identificador = String(formData.get("identificador") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
+
+    if (!identificador || !password) {
+      await mostrarError(
+        "Ingresa tu documento o correo electrónico y tu contraseña.",
+        "Campos obligatorios"
+      );
+      return;
+    }
+
+    try {
+      const usuarios = await obtenerUsuarios();
+      const usuario = validarCredenciales(identificador, password, usuarios);
+
+      if (!usuario) {
+        await mostrarError(
+          "El documento, correo o contraseña son incorrectos.",
+          "Credenciales inválidas"
+        );
+        return;
+      }
+
+      await mostrarExito(`Bienvenido(a), ${usuario.nombre}.`, "Inicio de sesión exitoso");
+      window.location.href = "./dashboard.html";
+    } catch (error) {
+      await mostrarError(error, "No se pudo iniciar sesión");
+    }
+  });
+}
+
 function cuandoEsteListo(fn) {
   if (typeof document === "undefined") return;
   if (document.readyState === "loading") {
@@ -230,4 +283,7 @@ function cuandoEsteListo(fn) {
 cuandoEsteListo(() => {
   const registerForm = document.getElementById("register-form");
   if (registerForm) inicializarRegistro(registerForm);
+
+  const loginForm = document.getElementById("login-form");
+  if (loginForm) inicializarLogin(loginForm);
 });

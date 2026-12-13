@@ -1,10 +1,64 @@
 import { crearUsuario, obtenerUsuarios } from "./api.js";
 import { alerta, mostrarError, mostrarExito } from "./ui.js";
 
+export const SESSION_KEY = "banco_raiz_sesion";
+
 const REGEX_NOMBRE = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_TELEFONO = /^\d{7,10}$/;
 const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+/** Elimina datos sensibles antes de almacenar la sesión en el navegador (BANK-11). */
+export function sanitizarUsuario(usuario) {
+  const { password, ...datosPublicos } = usuario;
+  return {
+    ...datosPublicos,
+    inicioSesion: new Date().toISOString()
+  };
+}
+
+/** Guarda la sesión en localStorage (recordar=true) o sessionStorage (recordar=false) (BANK-11). */
+export function guardarSesion(usuario, recordar = true) {
+  eliminarSesion();
+  const sesion = sanitizarUsuario(usuario);
+  const almacenamiento = recordar ? window.localStorage : window.sessionStorage;
+  almacenamiento.setItem(SESSION_KEY, JSON.stringify(sesion));
+  return sesion;
+}
+
+/** Obtiene la sesión activa desde localStorage o sessionStorage (BANK-11). */
+export function obtenerSesion() {
+  if (typeof window === "undefined") return null;
+
+  const crudo =
+    window.localStorage.getItem(SESSION_KEY) ??
+    window.sessionStorage.getItem(SESSION_KEY);
+
+  if (!crudo) return null;
+
+  try {
+    const sesion = JSON.parse(crudo);
+    if (!sesion || typeof sesion !== "object" || !sesion.id || !sesion.email) {
+      eliminarSesion();
+      return null;
+    }
+    return sesion;
+  } catch {
+    eliminarSesion();
+    return null;
+  }
+}
+
+export function estaAutenticado() {
+  return Boolean(obtenerSesion());
+}
+
+/** Elimina la sesión almacenada en ambos storages (BANK-11). */
+export function eliminarSesion() {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(SESSION_KEY);
+  window.sessionStorage.removeItem(SESSION_KEY);
+}
 
 /**
  * Calcula la edad considerando año, mes y día sin problemas de zona horaria (BANK-9).
@@ -242,6 +296,7 @@ function inicializarLogin(form) {
     const formData = new FormData(form);
     const identificador = String(formData.get("identificador") ?? "").trim();
     const password = String(formData.get("password") ?? "");
+    const recordar = formData.get("recordar") === "on";
 
     if (!identificador || !password) {
       await mostrarError(
@@ -263,6 +318,7 @@ function inicializarLogin(form) {
         return;
       }
 
+      guardarSesion(usuario, recordar);
       await mostrarExito(`Bienvenido(a), ${usuario.nombre}.`, "Inicio de sesión exitoso");
       window.location.href = "./dashboard.html";
     } catch (error) {

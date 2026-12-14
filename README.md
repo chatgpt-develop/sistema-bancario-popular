@@ -16,4 +16,4 @@ En una terminal de PowerShell, ejecuta `npm.cmd ci` si faltan dependencias y lue
 - Abre el [historial con datos de prueba](http://localhost:5173/pages/historial.html?demo=1).
 - Usa `demo=2` para ver una cuenta bloqueada o `demo=sin-cuentas` para ver el estado vacío.
 
-El modo de prueba usa los datos ficticios de JSON Server y solo está disponible en el servidor de desarrollo. Fuera del modo de prueba, estas páginas esperan la sesión provisional `usuarioActivo` con `id` y `nombre`. La integración final depende del módulo de autenticación. Los accesos de operaciones y detalle se habilitan cuando se incorporan sus páginas.
+El modo de prueba usa los datos ficticios de JSON Server y solo está disponible en el servidor de desarrollo. También puedes iniciar sesión desde pages/login.html y navegar al dashboard y al historial con la sesión del proyecto. Los accesos de operaciones y detalle se habilitan cuando se incorporan sus páginas.

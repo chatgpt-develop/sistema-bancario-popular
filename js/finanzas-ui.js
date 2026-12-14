@@ -27,24 +27,11 @@ export function habilitarRuta(enlace) {
   enlace.append(crearElemento("small", "Próximamente"));
 }
 
-function usuarioDeSesion() {
-  // Contrato provisional hasta integrar el módulo de sesión de ROA.
-  for (const almacenamiento of [sessionStorage, localStorage]) {
-    try {
-      const usuario = JSON.parse(almacenamiento.getItem("usuarioActivo"));
-      if (Number.isInteger(Number(usuario?.id)) && Number(usuario.id) > 0) return usuario;
-    } catch {
-      // Una sesión dañada se trata como inexistente.
-    }
-  }
-  return null;
-}
-
 export async function iniciarVista(estado, cargar) {
   try {
     const url = new URL(location.href);
     const demo = import.meta.env.DEV ? url.searchParams.get("demo") : null;
-    let usuario = usuarioDeSesion();
+    let usuario;
     if (demo && ["1", "2", "3", "sin-cuentas"].includes(demo)) {
       usuario = demo === "sin-cuentas"
         ? { id: 9999, nombre: "Persona de prueba" }
@@ -55,10 +42,15 @@ export async function iniciarVista(estado, cargar) {
         destino.searchParams.set("demo", demo);
         enlace.href = destino.href;
       });
-    }
-    if (!usuario) {
-      location.replace("./login.html");
-      return;
+    } else {
+      const { obtenerSesion, inicializarSesionPagina } = await import("./session.js");
+      usuario = obtenerSesion();
+      if (!usuario) return;
+
+      inicializarSesionPagina(usuario);
+      document.querySelectorAll("[data-requiere-sesion]").forEach((control) => {
+        control.hidden = false;
+      });
     }
     await cargar(usuario);
   } catch (error) {

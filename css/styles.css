@@ -74,4 +74,29 @@
   .fin-cuenta-saldo { font-size: 1.15rem; font-weight: 750; }
   .fin-seccion { margin-top: 1.6rem; }
   .fin-seccion > h2 { margin-bottom: .65rem; }
+
+  .fin-cuenta-bloqueada { background: #f4f8f8; }
+  .fin-cuenta-bloqueada .fin-cuenta-saldo { color: #425c65; }
+  .fin-etiqueta-bloqueada {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: #fde8e8;
+    color: var(--color-error);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+  .fin-vacio {
+    grid-column: 1 / -1;
+    border: 1px dashed #b7ccd0;
+    border-radius: 1rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    background: white;
+    color: #425c65;
+    text-align: center;
+  }
+  .fin-vacio-titulo { margin-bottom: .25rem; color: var(--color-primario-oscuro); font-weight: 700; }
+  .fin-vacio-error { border-color: var(--color-error); }
+  .fin-vacio-error .fin-vacio-titulo { color: var(--color-error); }
 }

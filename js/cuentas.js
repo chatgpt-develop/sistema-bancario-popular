@@ -1,6 +1,7 @@
 import {
   crearCuenta,
   eliminarCuentaSinSaldo,
+  obtenerCuentaPorId,
   obtenerCuentas,
   obtenerCuentasPorUsuario,
   obtenerUsuarioPorId,
@@ -64,14 +65,27 @@ function crear(etiqueta, clase, texto) {
   return elemento;
 }
 
+export function rutaDetalleCuenta(id) {
+  return `./detalle-cuenta.html?id=${encodeURIComponent(id)}`;
+}
+
 function crearTarjetaCuenta(cuenta) {
-  const item = crear("li", "fin-cuenta");
+  const item = crear("li", "fin-cuenta relative transition-shadow hover:shadow-md");
   item.dataset.cuentaId = cuenta.id;
 
+  const nombre = NOMBRES_TIPO[cuenta.tipo] ?? "Cuenta";
+  const enlace = crear("a", "after:absolute after:inset-0 after:rounded-2xl", nombre);
+  enlace.href = rutaDetalleCuenta(cuenta.id);
+  enlace.setAttribute("aria-label", `${nombre} ${enmascararNumero(cuenta.numero)}, ver detalle`);
+
+  const titulo = crear("h3");
+  titulo.append(enlace);
+
   item.append(
-    crear("h3", "", NOMBRES_TIPO[cuenta.tipo] ?? "Cuenta"),
+    titulo,
     crear("p", "fin-numero", enmascararNumero(cuenta.numero)),
-    crear("p", "fin-cuenta-saldo", formatearCOP(cuenta.saldo))
+    crear("p", "fin-cuenta-saldo", formatearCOP(cuenta.saldo)),
+    crear("p", "mt-2 text-sm font-semibold text-primario", "Ver detalle →")
   );
 
   if (cuenta.estado === ESTADOS_CUENTA.BLOQUEADA) {
@@ -262,9 +276,118 @@ export function inicializarFormularioApertura() {
   });
 }
 
+export function obtenerIdDeUrl(busqueda = window.location.search) {
+  const valor = new URLSearchParams(busqueda).get("id");
+  if (!valor || !/^\d+$/.test(valor)) return null;
+  const id = Number(valor);
+  return id > 0 ? id : null;
+}
+
+export function esCuentaDelUsuario(cuenta, usuarioId) {
+  return Boolean(cuenta) && usuarioId != null && Number(cuenta.usuarioId) === Number(usuarioId);
+}
+
+export async function obtenerCuentaDelUsuario(id, usuarioId) {
+  if (!id || !usuarioId) return null;
+  try {
+    const cuenta = await obtenerCuentaPorId(id);
+    return esCuentaDelUsuario(cuenta, usuarioId) ? cuenta : null;
+  } catch (error) {
+    if (error instanceof ApiError && error.codigo === CODIGOS_ERROR.NO_ENCONTRADO) return null;
+    throw error;
+  }
+}
+
+function formatearFecha(fecha) {
+  if (!fecha) return "—";
+  const [anio, mes, dia] = String(fecha).slice(0, 10).split("-").map(Number);
+  return new Date(anio, mes - 1, dia).toLocaleDateString("es-CO", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+function crearDato(etiqueta, valor) {
+  const fila = crear("div", "flex flex-col gap-1 border-b border-[#d5e1e3] py-3 sm:flex-row sm:justify-between");
+  fila.append(crear("dt", "text-sm text-[#425c65]", etiqueta), crear("dd", "font-semibold", valor));
+  return fila;
+}
+
+function mostrarAvisoDetalle(contenedor, titulo, detalle, clase = "fin-vacio") {
+  const aviso = crear("div", clase);
+  aviso.append(crear("p", "fin-vacio-titulo", titulo), crear("p", "", detalle));
+  contenedor.replaceChildren(aviso);
+}
+
+export function renderizarDetalleCuenta(contenedor, cuenta) {
+  const nombre = NOMBRES_TIPO[cuenta.tipo] ?? "Cuenta";
+  const bloqueada = cuenta.estado === ESTADOS_CUENTA.BLOQUEADA;
+
+  const resumen = crear("section", "fin-saldo");
+  resumen.setAttribute("aria-labelledby", "titulo-detalle");
+  const titulo = crear("h2", "", nombre);
+  titulo.id = "titulo-detalle";
+  resumen.append(titulo, crear("p", "", formatearCOP(cuenta.saldo)));
+
+  const datos = crear("dl", "fin-cuenta mt-6");
+  datos.append(
+    crearDato("Número de cuenta", cuenta.numero),
+    crearDato("Estado", bloqueada ? "Bloqueada" : "Activa"),
+    crearDato("Moneda", cuenta.moneda ?? "COP"),
+    crearDato("Fecha de apertura", formatearFecha(cuenta.fechaApertura)),
+    crearDato("Límite de retiro diario", formatearCOP(cuenta.limiteRetiroDiario))
+  );
+
+  if (bloqueada) {
+    datos.append(
+      crearDato("Motivo del bloqueo", cuenta.motivoBloqueo ?? "—"),
+      crearDato("Fecha del bloqueo", formatearFecha(cuenta.fechaBloqueo))
+    );
+  }
+
+  contenedor.replaceChildren(resumen, datos);
+  document.title = `${nombre} ${enmascararNumero(cuenta.numero)} | Banco Raíz`;
+}
+
+export async function cargarDetalleCuenta() {
+  const contenedor = document.getElementById("detalle-cuenta");
+  if (!contenedor) return;
+
+  const sesion = obtenerSesion();
+  if (!sesion) return;
+
+  contenedor.setAttribute("aria-busy", "true");
+  mostrarAvisoDetalle(contenedor, "Cargando la cuenta…", "Un momento, por favor.");
+
+  try {
+    const cuenta = await obtenerCuentaDelUsuario(obtenerIdDeUrl(), sesion.id);
+    if (!cuenta) {
+      mostrarAvisoDetalle(
+        contenedor,
+        "Cuenta no disponible",
+        "La cuenta que buscas no existe o no pertenece a tu usuario."
+      );
+      return;
+    }
+    renderizarDetalleCuenta(contenedor, cuenta);
+  } catch (error) {
+    console.error(error);
+    mostrarAvisoDetalle(
+      contenedor,
+      "No pudimos cargar la cuenta",
+      error?.message ?? "Intenta de nuevo en unos minutos.",
+      "fin-vacio fin-vacio-error"
+    );
+  } finally {
+    contenedor.removeAttribute("aria-busy");
+  }
+}
+
 function iniciarPagina() {
   cargarCuentasUsuario();
   inicializarFormularioApertura();
+  cargarDetalleCuenta();
 }
 
 if (typeof document !== "undefined") {

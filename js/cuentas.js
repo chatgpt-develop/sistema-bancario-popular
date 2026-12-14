@@ -30,25 +30,15 @@ const formatoCOP = new Intl.NumberFormat("es-CO", {
   maximumFractionDigits: 0
 });
 
-/* ==========================================================================
-   FUNCIONES PURAS (se pueden probar sin navegador)
-   ========================================================================== */
-
-/** "COP 6.000.000" */
 export function formatearCOP(valor) {
   return formatoCOP.format(Number(valor) || 0).replace(/\s/g, " ");
 }
 
-/** "4001-0000-0001" -> "•••• 0001" */
 export function enmascararNumero(numero) {
   const digitos = String(numero ?? "").replace(/\D/g, "");
   return `•••• ${digitos.slice(-4)}`;
 }
 
-/**
- * Segunda barrera: aunque la API ya filtra por usuarioId, se descarta
- * cualquier cuenta que no pertenezca al usuario de la sesión.
- */
 export function filtrarCuentasDeUsuario(cuentas, usuarioId) {
   if (!Array.isArray(cuentas)) return [];
   return cuentas.filter((cuenta) => Number(cuenta.usuarioId) === Number(usuarioId));
@@ -57,10 +47,6 @@ export function filtrarCuentasDeUsuario(cuentas, usuarioId) {
 export function calcularSaldoTotal(cuentas) {
   return cuentas.reduce((total, cuenta) => total + (Number(cuenta.saldo) || 0), 0);
 }
-
-/* ==========================================================================
-   RENDERIZADO
-   ========================================================================== */
 
 function crear(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
@@ -106,7 +92,6 @@ function mostrarMensaje(lista, titulo, detalle, clase = "fin-vacio") {
   lista.replaceChildren(item);
 }
 
-/** Pinta las tarjetas, o el estado vacío si el usuario no tiene cuentas. */
 export function renderizarCuentas(lista, cuentas) {
   if (cuentas.length === 0) {
     mostrarMensaje(
@@ -119,17 +104,13 @@ export function renderizarCuentas(lista, cuentas) {
   lista.replaceChildren(...cuentas.map(crearTarjetaCuenta));
 }
 
-/* ==========================================================================
-   CARGA DESDE LA API
-   ========================================================================== */
-
 export async function cargarCuentasUsuario() {
   const lista = document.getElementById("lista-cuentas");
   const saldo = document.getElementById("saldo-consolidado");
   if (!lista) return;
 
   const sesion = obtenerSesion();
-  if (!sesion) return; // session.js ya está redirigiendo al login
+  if (!sesion) return;
 
   lista.setAttribute("aria-busy", "true");
   mostrarMensaje(lista, "Cargando tus cuentas…", "Un momento, por favor.");

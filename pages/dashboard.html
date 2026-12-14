@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../css/styles.css">
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/session.js"></script>
+  <script type="module" src="/js/cuentas.js"></script>
 </head>
 <body class="finanzas">
   <a class="fin-salto" href="#contenido">Saltar al contenido</a>
@@ -31,29 +32,18 @@
   </header>
 
   <main class="fin-contenedor fin-principal" id="contenido">
-    <p class="fin-aviso">Vista de diseño · Datos ilustrativos</p>
-    <!-- El módulo de sesión podrá completar este saludo con el nombre del usuario. -->
-    <h1 id="saludo">Hola, Luz Marina</h1>
+
+    <h1 id="saludo">Hola</h1>
 
     <section class="fin-saldo" aria-labelledby="titulo-saldo">
       <h2 id="titulo-saldo">Saldo consolidado</h2>
-      <p>COP 6.680.000</p>
+      <p id="saldo-consolidado" aria-live="polite">—</p>
     </section>
 
     <section class="fin-seccion" aria-labelledby="titulo-cuentas">
       <h2 id="titulo-cuentas">Mis cuentas</h2>
-      <ul class="fin-cuentas">
-        <li class="fin-cuenta">
-          <h3>Cuenta de ahorros</h3>
-          <p class="fin-numero">•••• 0001</p>
-          <p class="fin-cuenta-saldo">COP 6.000.000</p>
-        </li>
-        <li class="fin-cuenta">
-          <h3>Cuenta corriente</h3>
-          <p class="fin-numero">•••• 0002</p>
-          <p class="fin-cuenta-saldo">COP 680.000</p>
-        </li>
-      </ul>
+    
+      <ul class="fin-cuentas" id="lista-cuentas" aria-live="polite"></ul>
     </section>
 
     <section class="fin-seccion" aria-labelledby="titulo-movimientos">

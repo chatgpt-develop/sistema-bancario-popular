@@ -105,7 +105,9 @@ export const CODIGOS_ERROR = Object.freeze({
   RED: "RED", // el servidor no responde (¿npm run server está corriendo?)
   NO_ENCONTRADO: "NO_ENCONTRADO", // 404
   VALIDACION: "VALIDACION", // datos inválidos, detectado antes de enviar
-  HTTP: "HTTP" // cualquier otra respuesta con error del servidor
+  HTTP: "HTTP", // cualquier otra respuesta con error del servidor
+  DUPLICADO: "DUPLICADO",
+  CUENTA_BLOQUEADA: "CUENTA_BLOQUEADA"
 });
 
 export class ApiError extends Error {
@@ -175,6 +177,7 @@ async function request(url, opciones = {}) {
 const get = (url) => request(url);
 const post = (url, datos) => request(url, { method: "POST", body: JSON.stringify(datos) });
 const patch = (url, cambios) => request(url, { method: "PATCH", body: JSON.stringify(cambios) });
+const eliminar = (url) => request(url, { method: "DELETE" });
 
 /** Arma "?clave=valor&..." ignorando los valores vacíos. */
 function query(parametros = {}) {
@@ -272,6 +275,10 @@ export function actualizarUsuario(id, cambios) {
    CUENTAS
    ========================================================================== */
 
+export function obtenerCuentas() {
+  return get(ENDPOINTS.cuentas);
+}
+
 /** @returns {Promise<Cuenta[]>} */
 export function obtenerCuentasPorUsuario(usuarioId) {
   validarId(usuarioId, "id de usuario");
@@ -298,16 +305,23 @@ export async function obtenerCuentaPorNumero(numero) {
  * @param {Omit<Cuenta, "id">} datos
  * @returns {Promise<Cuenta>}
  */
-export function crearCuenta(datos) {
+export async function crearCuenta(datos) {
   validarId(datos?.usuarioId, "titular de la cuenta");
   validar(Object.values(TIPOS_CUENTA).includes(datos.tipo), "El tipo de cuenta no es válido.");
-  validar(datos.numero, "El número de cuenta es obligatorio.");
+  validar(typeof datos.numero === "string" && datos.numero.trim(), "El número de cuenta debe ser un texto.");
+
+  const numero = datos.numero.trim();
+  if (await obtenerCuentaPorNumero(numero)) {
+    throw new ApiError(`El número de cuenta ${numero} ya existe.`, { codigo: CODIGOS_ERROR.DUPLICADO });
+  }
+
   return post(ENDPOINTS.cuentas, {
     moneda: "COP",
     saldo: 0,
     estado: ESTADOS_CUENTA.ACTIVA,
     fechaApertura: fechaActual().slice(0, 10),
-    ...sinId(datos)
+    ...sinId(datos),
+    numero
   });
 }
 
@@ -317,15 +331,40 @@ export function crearCuenta(datos) {
  * @param {Partial<Cuenta>} cambios
  * @returns {Promise<Cuenta>}
  */
-export function actualizarCuenta(id, cambios) {
+export async function actualizarCuenta(id, cambios) {
   validarId(id, "id de cuenta");
   if (cambios?.estado !== undefined) {
     validar(Object.values(ESTADOS_CUENTA).includes(cambios.estado), "El estado de cuenta no es válido.");
   }
   if (cambios?.saldo !== undefined) {
     validar(Number.isFinite(cambios.saldo) && cambios.saldo >= 0, "El saldo no puede ser negativo.");
+    await verificarCuentasOperables(id);
   }
   return patch(`${ENDPOINTS.cuentas}/${id}`, sinId(cambios));
+}
+
+export function validarCuentaOperable(cuenta) {
+  if (cuenta?.estado === ESTADOS_CUENTA.BLOQUEADA) {
+    throw new ApiError("La cuenta está bloqueada y no admite operaciones.", {
+      codigo: CODIGOS_ERROR.CUENTA_BLOQUEADA,
+      detalle: { cuentaId: cuenta.id }
+    });
+  }
+  validar(cuenta?.estado === ESTADOS_CUENTA.ACTIVA, "La cuenta no está disponible para operaciones.");
+  return cuenta;
+}
+
+export async function verificarCuentasOperables(...ids) {
+  const cuentas = await Promise.all(ids.filter((id) => id != null).map((id) => obtenerCuentaPorId(id)));
+  cuentas.forEach(validarCuentaOperable);
+  return cuentas;
+}
+
+export async function eliminarCuentaSinSaldo(id) {
+  validarId(id, "id de cuenta");
+  const cuenta = await get(`${ENDPOINTS.cuentas}/${id}`);
+  validar(cuenta.saldo === 0, "Solo se puede eliminar una cuenta con saldo cero.");
+  return eliminar(`${ENDPOINTS.cuentas}/${id}`);
 }
 
 /* ==========================================================================
@@ -371,7 +410,7 @@ export function obtenerMovimientoPorId(id) {
  * @param {Omit<Movimiento, "id">} datos
  * @returns {Promise<Movimiento>}
  */
-export function crearMovimiento(datos) {
+export async function crearMovimiento(datos) {
   validarId(datos?.cuentaId, "id de cuenta");
   validar(Object.values(TIPOS_MOVIMIENTO).includes(datos.tipo), "El tipo de movimiento no es válido.");
   validar(Number.isFinite(datos.monto) && datos.monto > 0, "El monto debe ser mayor que cero.");
@@ -381,6 +420,8 @@ export function crearMovimiento(datos) {
 
   const esTransferencia = datos.tipo.startsWith("transferencia");
   validar(!esTransferencia || datos.cuentaContraparteId, "Una transferencia necesita la cuenta de contraparte.");
+
+  await verificarCuentasOperables(datos.cuentaId, esTransferencia ? datos.cuentaContraparteId : null);
 
   return post(ENDPOINTS.movimientos, {
     fecha: fechaActual(),

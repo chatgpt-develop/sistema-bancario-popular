@@ -3,147 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Registro | Banco Raíz</title>
+  <title>Zona Transaccional · Crear Cuenta | Banco Raíz</title>
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/auth.js"></script>
 </head>
-<body class="finanzas min-h-screen flex flex-col">
+<body class="finanzas min-h-screen flex flex-col bg-fondo text-primario-oscuro">
   <a class="fin-salto" href="#contenido">Saltar al contenido</a>
 
-  <header class="fin-barra">
+  <!-- Franja superior institucional -->
+  <div class="bg-primario-oscuro text-white/90 text-xs">
+    <div class="fin-contenedor flex flex-wrap items-center justify-between gap-2 py-2">
+      <p class="flex items-center gap-2 font-medium">
+        <span class="inline-block h-2 w-2 rounded-full bg-acento" aria-hidden="true"></span>
+        Personas · Vinculación Digital
+      </p>
+      <p class="flex items-center gap-1.5 text-white/75">
+        <svg class="h-3.5 w-3.5 text-acento shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        Conexión protegida · Prototipo académico
+      </p>
+    </div>
+  </div>
+
+  <!-- Encabezado principal -->
+  <header class="fin-barra border-b-4 border-acento shadow-sm">
     <div class="fin-contenedor fin-barra-interior">
       <a class="fin-marca" href="./login.html">
-        <span class="fin-logo" aria-hidden="true">R</span>
-        Banco Raíz
+        <span class="fin-logo shadow-sm" aria-hidden="true">R</span>
+        <span class="flex flex-col leading-tight">
+          <span class="text-lg font-extrabold tracking-tight text-white">Banco Raíz</span>
+          <span class="text-[11px] font-medium text-white/80">Banca Personas</span>
+        </span>
       </a>
-      <nav aria-label="Acceso">
-        <a href="./login.html">Iniciar sesión</a>
+      <nav aria-label="Acceso" class="flex items-center gap-5 text-sm font-semibold">
+        <a href="./login.html" class="text-white/85 hover:text-white transition-colors">Iniciar sesión</a>
+        <a href="./registro.html" aria-current="page" class="text-white">Crear cuenta</a>
       </nav>
     </div>
   </header>
 
-  <main class="fin-contenedor fin-principal flex-1 flex items-center justify-center" id="contenido">
-    <section class="w-full max-w-xl bg-white border border-[#d5e1e3] rounded-2xl p-6 sm:p-8 shadow-sm">
-      <h1 class="!text-2xl !mb-1">Crear cuenta</h1>
-      <p class="text-sm text-slate-600 mb-6">Completa tus datos personales para registrarte.</p>
+  <!-- Contenido principal estilo Banco Popular -->
+  <main class="fin-contenedor fin-principal flex-1 flex items-center py-8 sm:py-10" id="contenido">
+    <div class="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
 
-      <form id="register-form" class="space-y-4" novalidate>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="nombre" class="block text-sm font-semibold mb-1">Nombre</label>
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              placeholder="Ej. Laura Sofía"
-              required
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
+      <!-- Panel izquierdo institucional -->
+      <aside
+        aria-label="Beneficios y requisitos de registro"
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primario via-primario to-primario-oscuro p-7 text-white shadow-lg sm:p-8 lg:col-span-5"
+      >
+        <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-acento/15 blur-2xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-secundario/15 blur-2xl" aria-hidden="true"></div>
+
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold tracking-wide text-acento ring-1 ring-white/15">
+            <span class="h-1.5 w-1.5 rounded-full bg-acento" aria-hidden="true"></span>
+            REGISTRO EN LÍNEA
+          </span>
+
+          <h1 class="!mt-5 !mb-3 !text-2xl sm:!text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Empieza hoy en tu Banca Digital
+          </h1>
+          <div class="mb-5 flex items-center gap-2" aria-hidden="true">
+            <span class="h-1.5 w-14 rounded-full bg-acento"></span>
+            <span class="h-1.5 w-6 rounded-full bg-secundario"></span>
           </div>
+          <p class="text-sm text-white/85 leading-relaxed">
+            Crea tu usuario en minutos y accede de inmediato a tus cuentas de ahorro, corriente y movimientos.
+          </p>
 
-          <div>
-            <label for="apellido" class="block text-sm font-semibold mb-1">Apellido</label>
-            <input
-              type="text"
-              id="apellido"
-              name="apellido"
-              placeholder="Ej. Martínez"
-              required
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="tipoDocumento" class="block text-sm font-semibold mb-1">Tipo de documento</label>
-            <select
-              id="tipoDocumento"
-              name="tipoDocumento"
-              required
-              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-            >
-              <option value="CC">Cédula de Ciudadanía (CC)</option>
-              <option value="CE">Cédula de Extranjería (CE)</option>
-              <option value="PPT">Permiso por Protección Temporal (PPT)</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="numeroDocumento" class="block text-sm font-semibold mb-1">Número de documento</label>
-            <input
-              type="text"
-              id="numeroDocumento"
-              name="numeroDocumento"
-              placeholder="1020304050"
-              required
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
+          <!-- Requisitos de vinculación -->
+          <div class="mt-7 rounded-2xl bg-primario-oscuro/70 p-5 ring-1 ring-white/12">
+            <h2 class="mb-3 flex items-center gap-2 !text-sm font-bold uppercase tracking-wider text-acento">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              Ten en cuenta antes de registrarte
+            </h2>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-white/85">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+                <span>Debes ser <strong>mayor de 18 años</strong> y contar con documento vigente (CC, CE o PPT).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+                <span>Si eres menor de edad, tu vinculación se realiza en oficina con tu representante legal.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+                <span>Usa un correo y número de documento que no estén registrados previamente.</span>
+              </li>
+            </ul>
           </div>
         </div>
+      </aside>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="fechaNacimiento" class="block text-sm font-semibold mb-1">Fecha de nacimiento</label>
-            <input
-              type="date"
-              id="fechaNacimiento"
-              name="fechaNacimiento"
-              required
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-
-          <div>
-            <label for="telefono" class="block text-sm font-semibold mb-1">Teléfono</label>
-            <input
-              type="tel"
-              id="telefono"
-              name="telefono"
-              placeholder="3001234567"
-              required
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
+      <!-- Panel derecho: formulario de registro -->
+      <section
+        aria-labelledby="titulo-registro"
+        class="rounded-3xl border border-[#d5e1e3] bg-white p-6 shadow-md sm:p-8 lg:col-span-7"
+      >
+        <!-- Pestañas superiores -->
+        <div class="mb-6 flex border-b border-slate-200" role="tablist" aria-label="Tipo de acceso">
+          <a
+            href="./login.html"
+            class="flex-1 border-b-3 border-transparent pb-3 text-center text-sm font-semibold text-slate-500 hover:text-primario transition-colors"
+          >
+            Iniciar sesión
+          </a>
+          <a
+            href="./registro.html"
+            aria-current="page"
+            class="flex-1 border-b-3 border-secundario pb-3 text-center text-sm font-bold text-primario-oscuro"
+          >
+            Crear cuenta nueva
+          </a>
         </div>
 
-        <div>
-          <label for="email" class="block text-sm font-semibold mb-1">Correo electrónico</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="nombre@correo.com"
-            required
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          />
+        <div class="mb-6">
+          <h2 id="titulo-registro" class="!text-2xl font-extrabold text-primario-oscuro">
+            Completa tus datos personales
+          </h2>
+          <p class="mt-1 text-sm text-[#425c65]">
+            Todos los campos son obligatorios para activar tu acceso a la Zona Transaccional.
+          </p>
         </div>
 
-        <div>
-          <label for="password" class="block text-sm font-semibold mb-1">Contraseña</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Mínimo 8 caracteres, mayúscula y número"
-            required
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          />
+        <form id="register-form" class="space-y-6" novalidate>
+          <!-- Bloque 1: Identificación -->
+          <fieldset class="space-y-4">
+            <legend class="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primario">
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primario text-[11px] font-bold text-white">1</span>
+              Datos de identificación
+            </legend>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="nombre" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Nombre</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  autocomplete="given-name"
+                  placeholder="Ej. Laura Sofía"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                />
+              </div>
+
+              <div>
+                <label for="apellido" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Apellido</label>
+                <input
+                  type="text"
+                  id="apellido"
+                  name="apellido"
+                  autocomplete="family-name"
+                  placeholder="Ej. Martínez"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="tipoDocumento" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Tipo de documento</label>
+                <select
+                  id="tipoDocumento"
+                  name="tipoDocumento"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                >
+                  <option value="CC">Cédula de Ciudadanía (CC)</option>
+                  <option value="CE">Cédula de Extranjería (CE)</option>
+                  <option value="PPT">Permiso por Protección Temporal (PPT)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="numeroDocumento" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Número de documento</label>
+                <input
+                  type="text"
+                  id="numeroDocumento"
+                  name="numeroDocumento"
+                  inputmode="numeric"
+                  placeholder="Ej. 1020304050"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="fechaNacimiento" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Fecha de nacimiento</label>
+                <input
+                  type="date"
+                  id="fechaNacimiento"
+                  name="fechaNacimiento"
+                  autocomplete="bday"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                />
+              </div>
+
+              <div>
+                <label for="telefono" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Teléfono celular</label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  placeholder="Ej. 3001234567"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <hr class="border-[#e4eef0]" />
+
+          <!-- Bloque 2: Credenciales de acceso -->
+          <fieldset class="space-y-4">
+            <legend class="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primario">
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primario text-[11px] font-bold text-white">2</span>
+              Datos de acceso seguro
+            </legend>
+
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Correo electrónico</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="nombre@correo.com"
+                required
+                class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] px-3.5 py-2.5 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+              />
+            </div>
+
+            <div>
+              <label for="password" class="mb-1.5 block text-sm font-bold text-primario-oscuro">Contraseña</label>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  autocomplete="new-password"
+                  placeholder="Crea una clave segura"
+                  required
+                  class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] py-2.5 pl-3.5 pr-20 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+                />
+                <button
+                  type="button"
+                  data-toggle-password="password"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                  class="absolute inset-y-1.5 right-1.5 flex items-center rounded-lg border-0 bg-transparent px-2.5 py-1 min-h-0 text-xs font-bold text-primario hover:bg-fondo transition-colors cursor-pointer"
+                >
+                  Mostrar
+                </button>
+              </div>
+
+              <!-- Checklist interactivo de seguridad de contraseña -->
+              <ul
+                id="password-requisitos"
+                class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl bg-fondo p-3 text-xs text-[#425c65]"
+                aria-live="polite"
+              >
+                <li data-req="longitud" class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+                  Mínimo 8 caracteres
+                </li>
+                <li data-req="mayuscula" class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+                  Una letra mayúscula
+                </li>
+                <li data-req="minuscula" class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+                  Una letra minúscula
+                </li>
+                <li data-req="numero" class="flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+                  Al menos un número
+                </li>
+              </ul>
+            </div>
+          </fieldset>
+
+          <button
+            type="submit"
+            class="flex w-full items-center justify-center gap-2 rounded-full border-0 bg-acento px-6 py-3.5 text-sm font-extrabold text-primario-oscuro shadow-sm transition-all hover:bg-[#24b800] active:scale-[0.99] disabled:cursor-wait disabled:opacity-65 cursor-pointer"
+          >
+            <span>Crear mi cuenta en Banco Raíz</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="mt-6 rounded-2xl border border-[#dce8ea] bg-fondo px-4 py-3.5 text-center text-sm text-[#425c65]">
+          ¿Ya tienes usuario en Banco Raíz?
+          <a href="./login.html" class="ml-1 font-bold text-primario underline decoration-secundario decoration-2 underline-offset-4 hover:text-primario-oscuro">
+            Inicia sesión aquí
+          </a>
         </div>
-
-        <button
-          type="submit"
-          class="w-full rounded-lg bg-primario px-4 py-2.5 text-sm font-bold text-white hover:bg-primario-oscuro transition-colors cursor-pointer"
-        >
-          Crear cuenta
-        </button>
-      </form>
-
-      <p class="mt-4 text-center text-sm text-slate-600">
-        ¿Ya tienes una cuenta?
-        <a href="./login.html" class="font-semibold text-primario hover:underline">Iniciar sesión</a>
-      </p>
-    </section>
+      </section>
+    </div>
   </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="bg-primario-oscuro text-white/75 text-xs">
+    <div class="fin-contenedor flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Banco Raíz · Prototipo académico inspirado en Banco Popular de Colombia</p>
+      <p class="text-white/60">Línea de atención simulada · Seguridad Digital</p>
+    </div>
+  </footer>
 </body>
 </html>

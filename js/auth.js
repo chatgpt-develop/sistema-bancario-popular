@@ -164,7 +164,55 @@ export function validarCamposRegistro(datos, fechaReferencia = new Date()) {
   };
 }
 
+function inicializarVisibilidadPassword() {
+  for (const boton of document.querySelectorAll("[data-toggle-password]")) {
+    const campo = document.getElementById(boton.dataset.togglePassword);
+    if (!campo) continue;
+
+    boton.addEventListener("click", () => {
+      const mostrar = campo.type === "password";
+      campo.type = mostrar ? "text" : "password";
+      boton.textContent = mostrar ? "Ocultar" : "Mostrar";
+      boton.setAttribute("aria-pressed", String(mostrar));
+      boton.setAttribute("aria-label", mostrar ? "Ocultar contraseña" : "Mostrar contraseña");
+    });
+  }
+}
+
+function inicializarChecklistPassword(form) {
+  const campo = form.querySelector("#password");
+  const lista = form.querySelector("#password-requisitos");
+  if (!campo || !lista) return;
+
+  const reglas = {
+    longitud: (valor) => valor.length >= 8,
+    mayuscula: (valor) => /[A-Z]/.test(valor),
+    minuscula: (valor) => /[a-z]/.test(valor),
+    numero: (valor) => /\d/.test(valor)
+  };
+
+  const actualizar = () => {
+    const valor = campo.value;
+    for (const [clave, cumple] of Object.entries(reglas)) {
+      const item = lista.querySelector(`[data-req="${clave}"]`);
+      const punto = item?.querySelector("span");
+      if (!item || !punto) continue;
+      const ok = cumple(valor);
+      item.classList.toggle("text-exito", ok);
+      item.classList.toggle("font-semibold", ok);
+      punto.classList.toggle("bg-acento", ok);
+      punto.classList.toggle("bg-slate-400", !ok);
+    }
+  };
+
+  campo.addEventListener("input", actualizar);
+  actualizar();
+}
+
 function inicializarRegistro(form) {
+  inicializarChecklistPassword(form);
+  const botonSubmit = form.querySelector('button[type="submit"]');
+
   form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
@@ -195,6 +243,7 @@ function inicializarRegistro(form) {
     }
 
     const { datosLimpios } = validacion;
+    if (botonSubmit) botonSubmit.disabled = true;
 
     try {
       const usuarios = await obtenerUsuarios();
@@ -220,6 +269,8 @@ function inicializarRegistro(form) {
       window.location.href = "./login.html";
     } catch (error) {
       await mostrarError(error, "No se pudo completar el registro");
+    } finally {
+      if (botonSubmit) botonSubmit.disabled = false;
     }
   });
 }
@@ -241,6 +292,8 @@ export function validarCredenciales(identificador, password, usuarios) {
 }
 
 function inicializarLogin(form) {
+  const botonSubmit = form.querySelector('button[type="submit"]');
+
   form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
@@ -256,6 +309,8 @@ function inicializarLogin(form) {
       );
       return;
     }
+
+    if (botonSubmit) botonSubmit.disabled = true;
 
     try {
       const usuarios = await obtenerUsuarios();
@@ -274,6 +329,8 @@ function inicializarLogin(form) {
       window.location.href = "./dashboard.html";
     } catch (error) {
       await mostrarError(error, "No se pudo iniciar sesión");
+    } finally {
+      if (botonSubmit) botonSubmit.disabled = false;
     }
   });
 }
@@ -291,6 +348,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   const yaAutenticado = redirigirSiAutenticado();
   if (!yaAutenticado) {
     cuandoEsteListo(() => {
+      inicializarVisibilidadPassword();
+
       const registerForm = document.getElementById("register-form");
       if (registerForm) inicializarRegistro(registerForm);
 

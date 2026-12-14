@@ -59,6 +59,21 @@
       "telefono": "315657657",
       "password": "RiwiRiwi1234",
       "id": 4
+    },
+    {
+      "rol": "cliente",
+      "esMenor": false,
+      "tutorId": null,
+      "fechaRegistro": "2026-12-14",
+      "nombre": "Robert",
+      "apellido": "Jimenez",
+      "tipoDocumento": "CC",
+      "numeroDocumento": "1040573782",
+      "fechaNacimiento": "2007-12-11",
+      "email": "robert2010jimen3z@gmail.com",
+      "telefono": "3007379136",
+      "password": "R0bert2211.",
+      "id": 5
     }
   ],
   "cuentas": [

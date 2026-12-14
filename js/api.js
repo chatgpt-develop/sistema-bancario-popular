@@ -203,7 +203,7 @@ function sinId(cambios = {}) {
   return resto;
 }
 
-/** Fecha y hora local en el formato de db.js: "AAAA-MM-DDTHH:mm:ss". */
+/** Fecha y hora local en el formato de db.json: "AAAA-MM-DDTHH:mm:ss". */
 function fechaActual() {
   const ahora = new Date();
   const desfase = ahora.getTimezoneOffset() * 60000;

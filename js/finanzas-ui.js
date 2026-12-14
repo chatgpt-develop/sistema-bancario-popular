@@ -2,7 +2,6 @@ import { obtenerUsuarioPorId } from "./api.js";
 import { enmascararCuenta, formatearFecha, formatearMoneda, tiposMovimiento } from "./formatters.js";
 
 const rutasEquipo = import.meta.glob([
-  "../pages/detalle-cuenta.html",
   "../pages/depositar.html",
   "../pages/retirar.html",
   "../pages/transferir.html"
@@ -31,8 +30,9 @@ export async function iniciarVista(estado, cargar) {
   try {
     const url = new URL(location.href);
     const demo = import.meta.env.DEV ? url.searchParams.get("demo") : null;
+    const esDemo = ["1", "2", "3", "sin-cuentas"].includes(demo);
     let usuario;
-    if (demo && ["1", "2", "3", "sin-cuentas"].includes(demo)) {
+    if (esDemo) {
       usuario = demo === "sin-cuentas"
         ? { id: 9999, nombre: "Persona de prueba" }
         : await obtenerUsuarioPorId(demo);
@@ -52,7 +52,7 @@ export async function iniciarVista(estado, cargar) {
         control.hidden = false;
       });
     }
-    await cargar(usuario);
+    await cargar(usuario, { esDemo });
   } catch (error) {
     console.error(error);
     estado.textContent = "No se pudo cargar la información. Comprueba la conexión e inténtalo de nuevo.";

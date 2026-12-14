@@ -129,4 +129,16 @@
   .fin-vacio-titulo { margin-bottom: .25rem; color: var(--color-primario-oscuro); font-weight: 700; }
   .fin-vacio-error { border-color: var(--color-error); }
   .fin-vacio-error .fin-vacio-titulo { color: var(--color-error); }
+  .fin-cuentas .fin-tarjeta-resumen { padding: 0; }
+  .fin-cuentas .fin-tarjeta-enlace {
+    display: grid;
+    width: 100%;
+    gap: .4rem;
+    justify-items: start;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 0;
+    border-radius: inherit;
+    font-weight: inherit;
+  }
+  .fin-tarjeta-accion { color: var(--color-primario); font-weight: 700; text-decoration: underline; }
 }

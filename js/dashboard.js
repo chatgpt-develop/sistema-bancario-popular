@@ -8,24 +8,27 @@ const estadoMovimientos = elemento("estado-movimientos");
 const reintentarMovimientos = elemento("reintentar-movimientos");
 const limiteRecientes = 5;
 
-function tarjetaCuenta(cuenta) {
-  const tarjeta = crearElemento("li", null, "fin-panel fin-cuenta");
+function tarjetaCuenta(cuenta, esDemo) {
+  const tarjeta = crearElemento("li", null, "fin-panel fin-cuenta fin-tarjeta-resumen");
   const tipo = tiposCuenta[cuenta.tipo] ?? "Cuenta bancaria";
   const numero = enmascararCuenta(cuenta.numero);
   const bloqueada = cuenta.estado === ESTADOS_CUENTA.BLOQUEADA;
-  const estadoCuenta = crearElemento("span", bloqueada ? "Bloqueada" : "Activa");
-  estadoCuenta.className = bloqueada ? "fin-etiqueta bloqueada" : "fin-etiqueta";
-  const detalle = crearElemento("a", "Ver detalle");
-  detalle.href = "./detalle-cuenta.html?id=" + encodeURIComponent(cuenta.id);
-  detalle.setAttribute("aria-label", "Ver detalle de " + tipo + " " + numero);
-  habilitarRuta(detalle);
-  tarjeta.append(
+  const estadoCuenta = crearElemento(
+    "span", bloqueada ? "Bloqueada" : "Activa", bloqueada ? "fin-etiqueta bloqueada" : "fin-etiqueta"
+  );
+
+  const enlace = crearElemento("a", null, "fin-tarjeta-enlace");
+  enlace.href = esDemo ? "./login.html" : "./detalle-cuenta.html?id=" + encodeURIComponent(cuenta.id);
+  const accion = esDemo ? "Inicia sesión para ver el detalle" : "Ver detalle";
+  const textoAccion = crearElemento("span", accion, "fin-tarjeta-accion");
+  enlace.append(
     crearElemento("h3", tipo),
     crearElemento("p", numero, "fin-secundario"),
     crearElemento("p", formatearMoneda(cuenta.saldo), "fin-cuenta-saldo"),
     estadoCuenta,
-    detalle
+    textoAccion
   );
+  tarjeta.append(enlace);
   return tarjeta;
 }
 
@@ -46,12 +49,12 @@ async function mostrarMovimientos(cuentas) {
   }
 }
 
-void iniciarVista(estado, async (usuario) => {
+void iniciarVista(estado, async (usuario, { esDemo }) => {
   elemento("saludo").textContent = usuario.nombre ? "Hola, " + usuario.nombre : "Hola";
   const cuentas = await cargarCuentas(usuario.id);
   elemento("saldo").textContent = formatearMoneda(saldoConsolidado(cuentas));
   elemento("sin-cuentas").hidden = cuentas.length > 0;
-  elemento("cuentas").replaceChildren(...cuentas.map(tarjetaCuenta));
+  elemento("cuentas").replaceChildren(...cuentas.map((cuenta) => tarjetaCuenta(cuenta, esDemo)));
   document.querySelectorAll("[data-ruta-equipo]").forEach(habilitarRuta);
   elemento("resumen").hidden = false;
   estado.textContent = "";

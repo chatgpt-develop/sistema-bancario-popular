@@ -4,11 +4,14 @@ import {
   obtenerCuentaPorId,
   obtenerCuentas,
   obtenerCuentasPorUsuario,
+  obtenerMovimientosPorCuenta,
   obtenerUsuarioPorId,
   ApiError,
   CODIGOS_ERROR,
   ESTADOS_CUENTA,
-  TIPOS_CUENTA
+  NATURALEZAS,
+  TIPOS_CUENTA,
+  TIPOS_MOVIMIENTO
 } from "./api.js";
 import { obtenerSesion } from "./session.js";
 import { mostrarError, notificar } from "./ui.js";
@@ -350,6 +353,91 @@ export function renderizarDetalleCuenta(contenedor, cuenta) {
   document.title = `${nombre} ${enmascararNumero(cuenta.numero)} | Banco Raíz`;
 }
 
+const NOMBRES_MOVIMIENTO = {
+  [TIPOS_MOVIMIENTO.DEPOSITO]: "Consignación",
+  [TIPOS_MOVIMIENTO.RETIRO]: "Retiro",
+  [TIPOS_MOVIMIENTO.PAGO]: "Pago",
+  [TIPOS_MOVIMIENTO.TRANSFERENCIA_ENVIADA]: "Transferencia enviada",
+  [TIPOS_MOVIMIENTO.TRANSFERENCIA_RECIBIDA]: "Transferencia recibida"
+};
+
+export function filtrarMovimientosDeCuenta(movimientos, cuentaId) {
+  if (!Array.isArray(movimientos)) return [];
+  return movimientos
+    .filter((movimiento) => Number(movimiento.cuentaId) === Number(cuentaId))
+    .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || Number(b.id) - Number(a.id));
+}
+
+export function formatearMontoMovimiento(movimiento) {
+  const signo = movimiento.naturaleza === NATURALEZAS.CREDITO ? "+" : "−";
+  return `${signo} ${formatearCOP(movimiento.monto)}`;
+}
+
+export function formatearFechaHora(fecha) {
+  if (!fecha) return "—";
+  const [dia, hora = "00:00"] = String(fecha).split("T");
+  const [anio, mes, diaMes] = dia.split("-").map(Number);
+  const [horas, minutos] = hora.split(":").map(Number);
+  return new Date(anio, mes - 1, diaMes, horas, minutos).toLocaleString("es-CO", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+  });
+}
+
+function crearFilaMovimiento(movimiento) {
+  const esCredito = movimiento.naturaleza === NATURALEZAS.CREDITO;
+  const tipo = NOMBRES_MOVIMIENTO[movimiento.tipo] ?? "Movimiento";
+
+  const item = crear("li", "flex flex-col gap-1 border-b border-[#d5e1e3] py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between");
+  item.dataset.movimientoId = movimiento.id;
+
+  const info = crear("div", "min-w-0");
+  info.append(
+    crear("p", "font-semibold", movimiento.descripcion || tipo),
+    crear("p", "text-sm text-[#425c65]", `${formatearFechaHora(movimiento.fecha)} · ${tipo}`)
+  );
+
+  const valores = crear("div", "sm:text-right");
+  valores.append(
+    crear("p", `font-bold ${esCredito ? "text-exito" : "text-error"}`, formatearMontoMovimiento(movimiento)),
+    crear("p", "text-sm text-[#425c65]", `Saldo: ${formatearCOP(movimiento.saldoPosterior)}`)
+  );
+
+  item.append(info, valores);
+  return item;
+}
+
+function crearSeccionMovimientos() {
+  const seccion = crear("section", "fin-seccion");
+  seccion.id = "movimientos-cuenta";
+  seccion.setAttribute("aria-labelledby", "titulo-movimientos");
+  const titulo = crear("h2", "", "Movimientos");
+  titulo.id = "titulo-movimientos";
+  seccion.append(titulo);
+  return seccion;
+}
+
+export function renderizarMovimientos(seccion, movimientos) {
+  const titulo = seccion.querySelector("h2");
+
+  if (movimientos.length === 0) {
+    const vacio = crear("div", "fin-vacio");
+    vacio.append(
+      crear("p", "fin-vacio-titulo", "Sin movimientos"),
+      crear("p", "", "Esta cuenta aún no tiene movimientos.")
+    );
+    seccion.replaceChildren(titulo, vacio);
+    return;
+  }
+
+  const lista = crear("ul", "fin-cuenta");
+  lista.append(...movimientos.map(crearFilaMovimiento));
+  seccion.replaceChildren(titulo, lista);
+}
+
 export async function cargarDetalleCuenta() {
   const contenedor = document.getElementById("detalle-cuenta");
   if (!contenedor) return;
@@ -371,6 +459,26 @@ export async function cargarDetalleCuenta() {
       return;
     }
     renderizarDetalleCuenta(contenedor, cuenta);
+
+    const seccion = crearSeccionMovimientos();
+    seccion.setAttribute("aria-busy", "true");
+    seccion.append(crear("p", "fin-vacio", "Cargando movimientos…"));
+    contenedor.append(seccion);
+
+    try {
+      const movimientos = filtrarMovimientosDeCuenta(await obtenerMovimientosPorCuenta(cuenta.id), cuenta.id);
+      renderizarMovimientos(seccion, movimientos);
+    } catch (error) {
+      console.error(error);
+      const aviso = crear("div", "fin-vacio fin-vacio-error");
+      aviso.append(
+        crear("p", "fin-vacio-titulo", "No pudimos cargar los movimientos"),
+        crear("p", "", error?.message ?? "Intenta de nuevo en unos minutos.")
+      );
+      seccion.replaceChildren(seccion.querySelector("h2"), aviso);
+    } finally {
+      seccion.removeAttribute("aria-busy");
+    }
   } catch (error) {
     console.error(error);
     mostrarAvisoDetalle(

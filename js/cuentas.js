@@ -1,5 +1,6 @@
 import {
   crearCuenta,
+  eliminarCuentaSinSaldo,
   obtenerCuentas,
   obtenerCuentasPorUsuario,
   obtenerUsuarioPorId,
@@ -138,13 +139,30 @@ export const TIPOS_APERTURA = Object.freeze({
   [TIPOS_CUENTA.CORRIENTE]: { nombre: "Cuenta corriente", prefijo: "4002", limiteRetiroDiario: 3000000 }
 });
 
+const MAX_INTENTOS_NUMERO = 5;
+
+export function formatearNumeroCuenta(prefijo, consecutivo) {
+  return `${prefijo}-0000-${String(consecutivo).padStart(4, "0")}`;
+}
+
+export function obtenerConsecutivo(numero) {
+  return String(numero ?? "").trim().split("-").pop();
+}
+
+export function conservaNumero(cuentaCreada, cuentasExistentes) {
+  const consecutivo = obtenerConsecutivo(cuentaCreada.numero);
+  return cuentasExistentes
+    .filter((cuenta) => obtenerConsecutivo(cuenta.numero) === consecutivo)
+    .every((cuenta) => Number(cuenta.id) >= Number(cuentaCreada.id));
+}
+
 export function generarNumeroCuenta(tipo, cuentasExistentes) {
   const { prefijo } = TIPOS_APERTURA[tipo];
   const mayor = cuentasExistentes.reduce((max, cuenta) => {
-    const consecutivo = Number(String(cuenta.numero ?? "").split("-").pop());
-    return Number.isFinite(consecutivo) ? Math.max(max, consecutivo) : max;
+    const ultimo = Number(String(cuenta.numero ?? "").split("-").pop());
+    return Number.isInteger(ultimo) ? Math.max(max, ultimo) : max;
   }, 0);
-  return `${prefijo}-0000-${String(mayor + 1).padStart(4, "0")}`;
+  return formatearNumeroCuenta(prefijo, mayor + 1);
 }
 
 export function construirNuevaCuenta({ usuario, tipo, cuentasExistentes, hoy = new Date() }) {
@@ -190,8 +208,24 @@ export async function abrirCuenta(tipo) {
     throw error;
   }
 
-  const nuevaCuenta = construirNuevaCuenta({ usuario, tipo, cuentasExistentes: await obtenerCuentas() });
-  return crearCuenta(nuevaCuenta);
+  for (let intento = 1; intento <= MAX_INTENTOS_NUMERO; intento++) {
+    const nuevaCuenta = construirNuevaCuenta({ usuario, tipo, cuentasExistentes: await obtenerCuentas() });
+
+    let creada;
+    try {
+      creada = await crearCuenta(nuevaCuenta);
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.codigo !== CODIGOS_ERROR.DUPLICADO) throw error;
+      continue;
+    }
+
+    if (conservaNumero(creada, await obtenerCuentas())) return creada;
+    await eliminarCuentaSinSaldo(creada.id);
+  }
+
+  throw new ApiError("No pudimos asignar un número de cuenta. Intenta de nuevo.", {
+    codigo: CODIGOS_ERROR.DUPLICADO
+  });
 }
 
 export function inicializarFormularioApertura() {

@@ -1,4 +1,5 @@
 import {
+  actualizarCuenta,
   crearCuenta,
   eliminarCuentaSinSaldo,
   obtenerCuentaPorId,
@@ -14,7 +15,7 @@ import {
   TIPOS_MOVIMIENTO
 } from "./api.js";
 import { obtenerSesion } from "./session.js";
-import { mostrarError, notificar } from "./ui.js";
+import { alerta, confirmar, mostrarError, notificar } from "./ui.js";
 
 const NOMBRES_TIPO = {
   [TIPOS_CUENTA.AHORROS]: "Cuenta de ahorros",
@@ -349,8 +350,123 @@ export function renderizarDetalleCuenta(contenedor, cuenta) {
     );
   }
 
-  contenedor.replaceChildren(resumen, datos);
+  const acciones = crear("div", "mt-4 flex flex-wrap items-center gap-3");
+  const boton = crear(
+    "button",
+    bloqueada
+      ? "rounded-lg bg-primario px-4 py-2 font-semibold text-white transition-colors hover:bg-primario-oscuro disabled:cursor-wait disabled:opacity-60 cursor-pointer"
+      : "rounded-lg border border-error px-4 py-2 font-semibold text-error transition-colors hover:bg-error hover:text-white disabled:cursor-wait disabled:opacity-60 cursor-pointer",
+    bloqueada ? "Desbloquear cuenta" : "Bloquear cuenta"
+  );
+  boton.type = "button";
+  boton.id = "btn-estado-cuenta";
+  boton.dataset.accion = bloqueada ? "desbloquear" : "bloquear";
+  acciones.append(boton);
+
+  if (bloqueada) {
+    acciones.append(
+      crear("p", "text-sm text-error", "Esta cuenta no admite retiros, pagos ni transferencias mientras esté bloqueada.")
+    );
+  }
+
+  contenedor.replaceChildren(resumen, datos, acciones);
   document.title = `${nombre} ${enmascararNumero(cuenta.numero)} | Banco Raíz`;
+}
+
+export const MOTIVOS_BLOQUEO = Object.freeze([
+  "Pérdida o robo de tarjeta débito",
+  "Sospecha de fraude",
+  "Bloqueo preventivo solicitado por el titular"
+]);
+
+async function obtenerCuentaPropiaOFallar(id) {
+  const sesion = obtenerSesion();
+  if (!sesion) {
+    throw new ApiError("Tu sesión expiró. Inicia sesión de nuevo.", { codigo: CODIGOS_ERROR.VALIDACION });
+  }
+  const cuenta = await obtenerCuentaDelUsuario(id, sesion.id);
+  if (!cuenta) {
+    throw new ApiError("La cuenta no existe o no pertenece a tu usuario.", { codigo: CODIGOS_ERROR.NO_ENCONTRADO });
+  }
+  return cuenta;
+}
+
+export async function bloquearCuenta(id, motivo) {
+  if (!MOTIVOS_BLOQUEO.includes(motivo)) {
+    throw new ApiError("Selecciona un motivo de bloqueo válido.", { codigo: CODIGOS_ERROR.VALIDACION });
+  }
+  const cuenta = await obtenerCuentaPropiaOFallar(id);
+  if (cuenta.estado === ESTADOS_CUENTA.BLOQUEADA) {
+    throw new ApiError("La cuenta ya está bloqueada.", { codigo: CODIGOS_ERROR.VALIDACION });
+  }
+  const hoy = new Date();
+  const fecha = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  return actualizarCuenta(cuenta.id, {
+    estado: ESTADOS_CUENTA.BLOQUEADA,
+    motivoBloqueo: motivo,
+    fechaBloqueo: fecha
+  });
+}
+
+export async function desbloquearCuenta(id) {
+  const cuenta = await obtenerCuentaPropiaOFallar(id);
+  if (cuenta.estado !== ESTADOS_CUENTA.BLOQUEADA) {
+    throw new ApiError("La cuenta ya está activa.", { codigo: CODIGOS_ERROR.VALIDACION });
+  }
+  return actualizarCuenta(cuenta.id, {
+    estado: ESTADOS_CUENTA.ACTIVA,
+    motivoBloqueo: null,
+    fechaBloqueo: null
+  });
+}
+
+async function pedirMotivoBloqueo(cuenta) {
+  const { isConfirmed, value } = await alerta.fire({
+    icon: "warning",
+    title: "¿Bloquear esta cuenta?",
+    text: `Mientras la cuenta ${enmascararNumero(cuenta.numero)} esté bloqueada no podrá hacer retiros, pagos ni transferencias, ni recibir dinero.`,
+    input: "select",
+    inputOptions: Object.fromEntries(MOTIVOS_BLOQUEO.map((motivo) => [motivo, motivo])),
+    inputPlaceholder: "Selecciona el motivo",
+    inputValidator: (valor) => (!valor ? "Selecciona el motivo del bloqueo." : undefined),
+    showCancelButton: true,
+    confirmButtonText: "Sí, bloquear",
+    confirmButtonColor: "#b91c1c",
+    reverseButtons: true
+  });
+  return isConfirmed ? value : null;
+}
+
+async function cambiarEstadoDesdeDetalle(cuenta, boton) {
+  const bloquear = cuenta.estado !== ESTADOS_CUENTA.BLOQUEADA;
+
+  let motivo = null;
+  if (bloquear) {
+    motivo = await pedirMotivoBloqueo(cuenta);
+    if (!motivo) return;
+  } else {
+    const aceptado = await confirmar(
+      `La cuenta ${enmascararNumero(cuenta.numero)} volverá a admitir operaciones.`,
+      "¿Desbloquear esta cuenta?",
+      "Sí, desbloquear"
+    );
+    if (!aceptado) return;
+  }
+
+  boton.disabled = true;
+  try {
+    if (bloquear) {
+      await bloquearCuenta(cuenta.id, motivo);
+      notificar("La cuenta quedó bloqueada", "info");
+    } else {
+      await desbloquearCuenta(cuenta.id);
+      notificar("La cuenta quedó activa");
+    }
+    await cargarDetalleCuenta();
+  } catch (error) {
+    boton.disabled = false;
+    await mostrarError(error, "No se pudo cambiar el estado de la cuenta");
+  }
 }
 
 const NOMBRES_MOVIMIENTO = {
@@ -459,6 +575,9 @@ export async function cargarDetalleCuenta() {
       return;
     }
     renderizarDetalleCuenta(contenedor, cuenta);
+
+    const botonEstado = contenedor.querySelector("#btn-estado-cuenta");
+    botonEstado?.addEventListener("click", () => cambiarEstadoDesdeDetalle(cuenta, botonEstado));
 
     const seccion = crearSeccionMovimientos();
     seccion.setAttribute("aria-busy", "true");

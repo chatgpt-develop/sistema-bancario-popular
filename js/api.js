@@ -106,7 +106,8 @@ export const CODIGOS_ERROR = Object.freeze({
   NO_ENCONTRADO: "NO_ENCONTRADO", // 404
   VALIDACION: "VALIDACION", // datos inválidos, detectado antes de enviar
   HTTP: "HTTP", // cualquier otra respuesta con error del servidor
-  DUPLICADO: "DUPLICADO"
+  DUPLICADO: "DUPLICADO",
+  CUENTA_BLOQUEADA: "CUENTA_BLOQUEADA"
 });
 
 export class ApiError extends Error {
@@ -330,15 +331,33 @@ export async function crearCuenta(datos) {
  * @param {Partial<Cuenta>} cambios
  * @returns {Promise<Cuenta>}
  */
-export function actualizarCuenta(id, cambios) {
+export async function actualizarCuenta(id, cambios) {
   validarId(id, "id de cuenta");
   if (cambios?.estado !== undefined) {
     validar(Object.values(ESTADOS_CUENTA).includes(cambios.estado), "El estado de cuenta no es válido.");
   }
   if (cambios?.saldo !== undefined) {
     validar(Number.isFinite(cambios.saldo) && cambios.saldo >= 0, "El saldo no puede ser negativo.");
+    await verificarCuentasOperables(id);
   }
   return patch(`${ENDPOINTS.cuentas}/${id}`, sinId(cambios));
+}
+
+export function validarCuentaOperable(cuenta) {
+  if (cuenta?.estado === ESTADOS_CUENTA.BLOQUEADA) {
+    throw new ApiError("La cuenta está bloqueada y no admite operaciones.", {
+      codigo: CODIGOS_ERROR.CUENTA_BLOQUEADA,
+      detalle: { cuentaId: cuenta.id }
+    });
+  }
+  validar(cuenta?.estado === ESTADOS_CUENTA.ACTIVA, "La cuenta no está disponible para operaciones.");
+  return cuenta;
+}
+
+export async function verificarCuentasOperables(...ids) {
+  const cuentas = await Promise.all(ids.filter((id) => id != null).map((id) => obtenerCuentaPorId(id)));
+  cuentas.forEach(validarCuentaOperable);
+  return cuentas;
 }
 
 export async function eliminarCuentaSinSaldo(id) {
@@ -391,7 +410,7 @@ export function obtenerMovimientoPorId(id) {
  * @param {Omit<Movimiento, "id">} datos
  * @returns {Promise<Movimiento>}
  */
-export function crearMovimiento(datos) {
+export async function crearMovimiento(datos) {
   validarId(datos?.cuentaId, "id de cuenta");
   validar(Object.values(TIPOS_MOVIMIENTO).includes(datos.tipo), "El tipo de movimiento no es válido.");
   validar(Number.isFinite(datos.monto) && datos.monto > 0, "El monto debe ser mayor que cero.");
@@ -401,6 +420,8 @@ export function crearMovimiento(datos) {
 
   const esTransferencia = datos.tipo.startsWith("transferencia");
   validar(!esTransferencia || datos.cuentaContraparteId, "Una transferencia necesita la cuenta de contraparte.");
+
+  await verificarCuentasOperables(datos.cuentaId, esTransferencia ? datos.cuentaContraparteId : null);
 
   return post(ENDPOINTS.movimientos, {
     fecha: fechaActual(),

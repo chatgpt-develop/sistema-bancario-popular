@@ -4,11 +4,6 @@ export const SESSION_KEY = "banco_raiz_sesion";
 
 const PAGINAS_PUBLICAS = new Set(["login.html", "registro.html"]);
 
-/* ==========================================================================
-   ALMACENAMIENTO DE SESIÓN (BANK-11)
-   ========================================================================== */
-
-/** Elimina datos sensibles antes de almacenar la sesión en el navegador. */
 export function sanitizarUsuario(usuario) {
   const { password, ...datosPublicos } = usuario;
   return {
@@ -17,7 +12,6 @@ export function sanitizarUsuario(usuario) {
   };
 }
 
-/** Guarda la sesión en localStorage (recordar=true) o sessionStorage (recordar=false). */
 export function guardarSesion(usuario, recordar = true) {
   eliminarSesion();
   const sesion = sanitizarUsuario(usuario);
@@ -26,7 +20,6 @@ export function guardarSesion(usuario, recordar = true) {
   return sesion;
 }
 
-/** Obtiene la sesión activa desde localStorage o sessionStorage. */
 export function obtenerSesion() {
   if (typeof window === "undefined") return null;
 
@@ -53,16 +46,11 @@ export function estaAutenticado() {
   return Boolean(obtenerSesion());
 }
 
-/** Elimina la sesión almacenada en localStorage y sessionStorage. */
 export function eliminarSesion() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(SESSION_KEY);
   window.sessionStorage.removeItem(SESSION_KEY);
 }
-
-/* ==========================================================================
-   PROTECCIÓN DE RUTAS Y CIERRE DE SESIÓN (BANK-12 y BANK-13)
-   ========================================================================== */
 
 export function obtenerNombrePagina(pathname = window.location.pathname) {
   const segmento = pathname.split("/").filter(Boolean).pop() ?? "";
@@ -74,7 +62,6 @@ export function resolverRutaPagina(archivo) {
   return enCarpetaPages ? `./${archivo}` : `./pages/${archivo}`;
 }
 
-/** Impide el acceso a páginas internas cuando no existe una sesión activa. */
 export function protegerRuta(rutaLogin = resolverRutaPagina("login.html")) {
   const sesion = obtenerSesion();
   if (!sesion) {
@@ -84,7 +71,6 @@ export function protegerRuta(rutaLogin = resolverRutaPagina("login.html")) {
   return sesion;
 }
 
-/** Redirige al dashboard si ya existe una sesión activa en login o registro. */
 export function redirigirSiAutenticado(rutaDestino = resolverRutaPagina("dashboard.html")) {
   const sesion = obtenerSesion();
   if (sesion) {
@@ -94,7 +80,6 @@ export function redirigirSiAutenticado(rutaDestino = resolverRutaPagina("dashboa
   return false;
 }
 
-/** Solicita confirmación, elimina la sesión y redirige al login. */
 export async function cerrarSesion({
   rutaLogin = resolverRutaPagina("login.html"),
   pedirConfirmacion = confirmar,
@@ -114,7 +99,6 @@ export async function cerrarSesion({
   return true;
 }
 
-/** Hidrata saludo y botón de cierre de sesión en páginas internas. */
 export function inicializarSesionPagina(sesion) {
   const saludo = document.getElementById("saludo");
   if (saludo && sesion?.nombre) {

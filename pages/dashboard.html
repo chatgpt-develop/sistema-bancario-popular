@@ -5,53 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resumen | Banco Raíz</title>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/dashboard.js"></script>
 </head>
 <body class="finanzas">
   <a class="fin-salto" href="#contenido">Saltar al contenido</a>
   <header class="fin-barra">
     <div class="fin-contenedor fin-barra-interior">
-      <a class="fin-marca" href="./dashboard.html">
+      <a class="fin-marca" href="./dashboard.html" data-mantener-demo>
         <span class="fin-logo" aria-hidden="true">R</span>
         Banco Raíz
       </a>
       <nav aria-label="Banca personal">
-        <a href="./dashboard.html" aria-current="page">Resumen</a>
+        <a href="./dashboard.html" aria-current="page" data-mantener-demo>Resumen</a>
+        <a href="./historial.html" data-mantener-demo>Historial</a>
       </nav>
     </div>
   </header>
-
   <main class="fin-contenedor fin-principal" id="contenido">
-    <p class="fin-aviso">Vista de diseño · Datos ilustrativos</p>
-    <!-- El módulo de sesión podrá completar este saludo con el nombre del usuario. -->
-    <h1 id="saludo">Hola, Luz Marina</h1>
-
-    <section class="fin-saldo" aria-labelledby="titulo-saldo">
-      <h2 id="titulo-saldo">Saldo consolidado</h2>
-      <p>COP 6.680.000</p>
-    </section>
-
-    <section class="fin-seccion" aria-labelledby="titulo-cuentas">
-      <h2 id="titulo-cuentas">Mis cuentas</h2>
-      <ul class="fin-cuentas">
-        <li class="fin-cuenta">
-          <h3>Cuenta de ahorros</h3>
-          <p class="fin-numero">•••• 0001</p>
-          <p class="fin-cuenta-saldo">COP 6.000.000</p>
-        </li>
-        <li class="fin-cuenta">
-          <h3>Cuenta corriente</h3>
-          <p class="fin-numero">•••• 0002</p>
-          <p class="fin-cuenta-saldo">COP 680.000</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="fin-seccion" aria-labelledby="titulo-movimientos">
-      <h2 id="titulo-movimientos">Últimos movimientos</h2>
-      <div class="fin-movimientos">
-        <p>Aquí se mostrarán los movimientos recientes de tus cuentas.</p>
+    <p class="fin-aviso" id="demo" hidden>Modo de prueba con datos ficticios</p>
+    <h1 id="saludo">Resumen de tus cuentas</h1>
+    <p id="estado" role="status">Cargando tu resumen…</p>
+    <button id="reintentar" type="button" hidden>Reintentar</button>
+    <div id="resumen" hidden>
+      <div class="fin-resumen">
+        <section class="fin-saldo" aria-labelledby="titulo-saldo">
+          <h2 id="titulo-saldo">Saldo consolidado</h2>
+          <p id="saldo"></p>
+        </section>
+        <section class="fin-panel" aria-labelledby="titulo-accesos">
+          <h2 id="titulo-accesos">Accesos rápidos</h2>
+          <div class="fin-accesos">
+            <a href="./transferir.html" data-ruta-equipo>Transferir</a>
+            <a href="./depositar.html" data-ruta-equipo>Depositar</a>
+            <a href="./retirar.html" data-ruta-equipo>Retirar</a>
+            <a href="./historial.html" data-mantener-demo>Ver historial</a>
+          </div>
+        </section>
       </div>
-    </section>
+      <section class="fin-seccion" aria-labelledby="titulo-cuentas">
+        <h2 id="titulo-cuentas">Mis cuentas</h2>
+        <p id="sin-cuentas" hidden>Aún no tienes cuentas para mostrar.</p>
+        <ul class="fin-cuentas" id="cuentas"></ul>
+      </section>
+      <section class="fin-seccion" aria-labelledby="titulo-movimientos">
+        <h2 id="titulo-movimientos">Últimos movimientos</h2>
+        <p id="estado-movimientos" role="status"></p>
+        <button id="reintentar-movimientos" type="button" hidden>Reintentar movimientos</button>
+        <div id="tabla" hidden class="fin-tabla-scroll" role="region" aria-label="Últimos movimientos" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Movimiento</th><th scope="col">Cuenta</th><th scope="col">Monto</th></tr></thead>
+            <tbody id="movimientos"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

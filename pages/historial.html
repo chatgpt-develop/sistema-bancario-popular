@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial | Banco Raíz</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/historial.js"></script>
+</head>
+<body class="finanzas">
+  <a class="fin-salto" href="#contenido">Saltar al contenido</a>
+  <header class="fin-barra">
+    <div class="fin-contenedor fin-barra-interior">
+      <a class="fin-marca" href="./dashboard.html" data-mantener-demo>
+        <span class="fin-logo" aria-hidden="true">R</span>
+        Banco Raíz
+      </a>
+      <nav aria-label="Banca personal">
+        <a href="./dashboard.html" data-mantener-demo>Resumen</a>
+        <a href="./historial.html" aria-current="page" data-mantener-demo>Historial</a>
+      </nav>
+    </div>
+  </header>
+  <main class="fin-contenedor fin-principal" id="contenido">
+    <p class="fin-aviso" id="demo" hidden>Modo de prueba con datos ficticios</p>
+    <h1>Historial de movimientos</h1>
+    <p id="estado" role="status">Cargando movimientos…</p>
+    <button id="reintentar" type="button" hidden>Reintentar</button>
+    <div id="tabla" hidden class="fin-tabla-scroll" role="region" aria-label="Tabla de movimientos" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Movimiento</th><th scope="col">Cuenta</th><th scope="col">Monto</th></tr></thead>
+        <tbody id="movimientos"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

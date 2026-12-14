@@ -272,6 +272,10 @@ export function actualizarUsuario(id, cambios) {
    CUENTAS
    ========================================================================== */
 
+export function obtenerCuentas() {
+  return get(ENDPOINTS.cuentas);
+}
+
 /** @returns {Promise<Cuenta[]>} */
 export function obtenerCuentasPorUsuario(usuarioId) {
   validarId(usuarioId, "id de usuario");

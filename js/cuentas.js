@@ -1,5 +1,15 @@
-import { obtenerCuentasPorUsuario, ESTADOS_CUENTA, TIPOS_CUENTA } from "./api.js";
+import {
+  crearCuenta,
+  obtenerCuentas,
+  obtenerCuentasPorUsuario,
+  obtenerUsuarioPorId,
+  ApiError,
+  CODIGOS_ERROR,
+  ESTADOS_CUENTA,
+  TIPOS_CUENTA
+} from "./api.js";
 import { obtenerSesion } from "./session.js";
+import { mostrarError, notificar } from "./ui.js";
 
 const NOMBRES_TIPO = {
   [TIPOS_CUENTA.AHORROS]: "Cuenta de ahorros",
@@ -123,10 +133,110 @@ export async function cargarCuentasUsuario() {
   }
 }
 
+export const TIPOS_APERTURA = Object.freeze({
+  [TIPOS_CUENTA.AHORROS]: { nombre: "Cuenta de ahorros", prefijo: "4001", limiteRetiroDiario: 2000000 },
+  [TIPOS_CUENTA.CORRIENTE]: { nombre: "Cuenta corriente", prefijo: "4002", limiteRetiroDiario: 3000000 }
+});
+
+export function generarNumeroCuenta(tipo, cuentasExistentes) {
+  const { prefijo } = TIPOS_APERTURA[tipo];
+  const mayor = cuentasExistentes.reduce((max, cuenta) => {
+    const consecutivo = Number(String(cuenta.numero ?? "").split("-").pop());
+    return Number.isFinite(consecutivo) ? Math.max(max, consecutivo) : max;
+  }, 0);
+  return `${prefijo}-0000-${String(mayor + 1).padStart(4, "0")}`;
+}
+
+export function construirNuevaCuenta({ usuario, tipo, cuentasExistentes, hoy = new Date() }) {
+  if (!TIPOS_APERTURA[tipo]) {
+    throw new ApiError("Solo puedes abrir cuentas de ahorros o corrientes.", { codigo: CODIGOS_ERROR.VALIDACION });
+  }
+  if (usuario.esMenor) {
+    throw new ApiError(
+      "Las cuentas para menores de edad se abren en una oficina de Banco Raíz con su representante legal.",
+      { codigo: CODIGOS_ERROR.VALIDACION }
+    );
+  }
+
+  const fecha = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  return {
+    usuarioId: usuario.id,
+    numero: generarNumeroCuenta(tipo, cuentasExistentes),
+    tipo,
+    moneda: "COP",
+    saldo: 0,
+    estado: ESTADOS_CUENTA.ACTIVA,
+    fechaApertura: fecha,
+    limiteRetiroDiario: TIPOS_APERTURA[tipo].limiteRetiroDiario
+  };
+}
+
+export async function abrirCuenta(tipo) {
+  const sesion = obtenerSesion();
+  if (!sesion) {
+    throw new ApiError("Tu sesión expiró. Inicia sesión de nuevo.", { codigo: CODIGOS_ERROR.VALIDACION });
+  }
+
+  let usuario;
+  try {
+    usuario = await obtenerUsuarioPorId(sesion.id);
+  } catch (error) {
+    if (error instanceof ApiError && error.codigo === CODIGOS_ERROR.NO_ENCONTRADO) {
+      throw new ApiError("No encontramos tu usuario. Cierra sesión e ingresa de nuevo.", {
+        codigo: CODIGOS_ERROR.NO_ENCONTRADO
+      });
+    }
+    throw error;
+  }
+
+  const nuevaCuenta = construirNuevaCuenta({ usuario, tipo, cuentasExistentes: await obtenerCuentas() });
+  return crearCuenta(nuevaCuenta);
+}
+
+export function inicializarFormularioApertura() {
+  const formulario = document.getElementById("form-abrir-cuenta");
+  if (!formulario) return;
+
+  const sesion = obtenerSesion();
+  if (!sesion) return;
+
+  if (sesion.esMenor) {
+    formulario.hidden = true;
+    const aviso = document.getElementById("aviso-menor");
+    if (aviso) aviso.hidden = false;
+    return;
+  }
+
+  const boton = formulario.querySelector('button[type="submit"]');
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const tipo = new FormData(formulario).get("tipo");
+    boton.disabled = true;
+
+    try {
+      const cuenta = await abrirCuenta(tipo);
+      notificar(`${TIPOS_APERTURA[cuenta.tipo].nombre} ${enmascararNumero(cuenta.numero)} abierta`);
+      formulario.reset();
+      await cargarCuentasUsuario();
+    } catch (error) {
+      await mostrarError(error, "No se pudo abrir la cuenta");
+    } finally {
+      boton.disabled = false;
+    }
+  });
+}
+
+function iniciarPagina() {
+  cargarCuentasUsuario();
+  inicializarFormularioApertura();
+}
+
 if (typeof document !== "undefined") {
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", cargarCuentasUsuario, { once: true });
+    document.addEventListener("DOMContentLoaded", iniciarPagina, { once: true });
   } else {
-    cargarCuentasUsuario();
+    iniciarPagina();
   }
 }

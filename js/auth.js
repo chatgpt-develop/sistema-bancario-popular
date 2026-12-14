@@ -19,15 +19,6 @@ const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_TELEFONO = /^\d{7,10}$/;
 const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
-/* ==========================================================================
-   VALIDACIÓN DE EDAD Y REGISTRO (BANK-8 y BANK-9)
-   ========================================================================== */
-
-/**
- * Calcula la edad considerando año, mes y día sin problemas de zona horaria (BANK-9).
- * @param {string} fechaNacimiento Formato "AAAA-MM-DD"
- * @param {Date} [fechaReferencia]
- */
 export function calcularEdad(fechaNacimiento, fechaReferencia = new Date()) {
   if (typeof fechaNacimiento !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(fechaNacimiento.trim())) {
     return { valida: false, esFutura: false, edad: null };
@@ -64,7 +55,6 @@ export function calcularEdad(fechaNacimiento, fechaReferencia = new Date()) {
   return { valida: true, esFutura: false, edad };
 }
 
-/** Valida que la fecha de nacimiento no sea futura y corresponda a un mayor de 18 años (BANK-9). */
 export function validarMayoriaEdad(fechaNacimiento, fechaReferencia = new Date()) {
   if (!fechaNacimiento || !String(fechaNacimiento).trim()) {
     return {
@@ -108,7 +98,6 @@ export function validarMayoriaEdad(fechaNacimiento, fechaReferencia = new Date()
   return { valido: true, codigo: "OK", edad: resultado.edad, mensaje: "" };
 }
 
-/** Valida campos obligatorios y formatos del formulario de registro (BANK-8 y BANK-9). */
 export function validarCamposRegistro(datos, fechaReferencia = new Date()) {
   const nombre = String(datos.nombre ?? "").trim();
   const apellido = String(datos.apellido ?? "").trim();
@@ -235,11 +224,6 @@ function inicializarRegistro(form) {
   });
 }
 
-/* ==========================================================================
-   INICIO DE SESIÓN (BANK-10)
-   ========================================================================== */
-
-/** Valida credenciales contra la lista de usuarios de JSON Server (BANK-10). */
 export function validarCredenciales(identificador, password, usuarios) {
   const idLimpio = String(identificador ?? "").trim();
   const idEmail = idLimpio.toLowerCase();

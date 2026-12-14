@@ -118,6 +118,17 @@
       "estado": "activa",
       "fechaApertura": "2026-11-05",
       "limiteRetiroDiario": 100000
+    },
+    {
+      "moneda": "COP",
+      "saldo": 0,
+      "estado": "activa",
+      "fechaApertura": "2026-12-14",
+      "usuarioId": 4,
+      "numero": "4002-0000-0006",
+      "tipo": "corriente",
+      "limiteRetiroDiario": 3000000,
+      "id": 6
     }
   ],
   "movimientos": [

@@ -20,6 +20,9 @@ export function saldoConsolidado(cuentas) {
   return cuentas.reduce((total, cuenta) => total + Math.round(cuenta.saldo * 100), 0) / 100;
 }
 
-export function filtrarMovimientos(movimientos, { cuenta }) {
-  return movimientos.filter((movimiento) => !cuenta || String(movimiento.cuentaId) === cuenta);
+export function filtrarMovimientos(movimientos, { cuenta, tipo }) {
+  return movimientos.filter((movimiento) => {
+    return (!cuenta || String(movimiento.cuentaId) === cuenta)
+      && (!tipo || movimiento.tipo === tipo);
+  });
 }

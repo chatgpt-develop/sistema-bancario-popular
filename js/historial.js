@@ -1,5 +1,5 @@
 import { cargarCuentas, cargarMovimientos, filtrarMovimientos } from "./consulta-financiera.js";
-import { enmascararCuenta, tiposCuenta } from "./formatters.js";
+import { enmascararCuenta, tiposCuenta, tiposMovimiento } from "./formatters.js";
 import { elemento, filaMovimiento, iniciarVista } from "./finanzas-ui.js";
 
 const formulario = elemento("filtros");
@@ -11,6 +11,9 @@ void iniciarVista(elemento("estado"), async (usuario) => {
   for (const cuenta of cuentas) {
     const tipo = tiposCuenta[cuenta.tipo] ?? "Cuenta";
     formulario.elements.cuenta.add(new Option(tipo + " " + enmascararCuenta(cuenta.numero), cuenta.id));
+  }
+  for (const [tipo, etiqueta] of Object.entries(tiposMovimiento)) {
+    formulario.elements.tipo.add(new Option(etiqueta, tipo));
   }
 
   function mostrarResultados() {
@@ -28,7 +31,7 @@ void iniciarVista(elemento("estado"), async (usuario) => {
   formulario.addEventListener("change", mostrarResultados);
   formulario.addEventListener("reset", (evento) => {
     evento.preventDefault();
-    for (const nombre of ["cuenta"]) {
+    for (const nombre of ["cuenta", "tipo"]) {
       formulario.elements[nombre].value = "";
     }
     mostrarResultados();

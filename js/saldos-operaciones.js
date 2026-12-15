@@ -1,7 +1,7 @@
 import { obtenerCuentaPorId, actualizarCuenta } from "./api.js";
 import { exigir, montoEnCentavos, validarOrigen, validarDestino, calcularSaldo } from "./validaciones-operaciones.js";
 
-export async function prepararOperacion({ tipo, usuarioId, origenId, destinoId, monto, modalidad }) {
+export async function prepararOperacion({ tipo, usuarioId, origenId, destinoId, monto, modalidad, destinoNumero }) {
   exigir(["deposito", "retiro", "transferencia"].includes(tipo), "Operación no válida.");
   exigir(origenId, "Selecciona una cuenta.");
   const centavos = montoEnCentavos(monto);
@@ -11,6 +11,7 @@ export async function prepararOperacion({ tipo, usuarioId, origenId, destinoId, 
   if (tipo === "transferencia") {
     exigir(["propia", "tercero"].includes(modalidad) && destinoId, "Selecciona una cuenta de destino.");
     destino = validarDestino(origen, await obtenerCuentaPorId(destinoId), usuarioId, modalidad);
+    if (modalidad === "tercero") exigir(destino.numero === destinoNumero, "La cuenta de destino cambió. Búscala de nuevo.");
     cambios.push({ cuenta: destino, saldo: calcularSaldo(destino, centavos) });
   }
   return { tipo, origen, destino, monto: centavos / 100, cambios };

@@ -1,5 +1,5 @@
 import { obtenerUsuarioPorId } from "./api.js";
-import { enmascararCuenta, formatearFecha, formatearMoneda, tiposMovimiento } from "./formatters.js";
+import { enmascararCuenta, formatearFecha, presentarMonto, tiposMovimiento } from "./formatters.js";
 
 const rutasEquipo = import.meta.glob([
   "../pages/depositar.html",
@@ -69,7 +69,9 @@ export function filaMovimiento(movimiento) {
   if (movimiento.descripcion) {
     tipo.append(crearElemento("small", movimiento.descripcion, "fin-secundario"));
   }
-  const importe = crearElemento("td", formatearMoneda(movimiento.monto), "fin-importe");
+  const monto = presentarMonto(movimiento);
+  const importe = crearElemento("td", monto.valor, "fin-importe " + monto.clase);
+  if (monto.texto) importe.append(crearElemento("small", monto.texto));
   fila.append(crearElemento("td", formatearFecha(movimiento.fecha)), tipo, crearElemento("td", cuenta), importe);
   return fila;
 }

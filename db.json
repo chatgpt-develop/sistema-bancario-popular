@@ -94,7 +94,7 @@
       "numero": "4002-0000-0002",
       "tipo": "corriente",
       "moneda": "COP",
-      "saldo": 680000,
+      "saldo": 760000,
       "estado": "activa",
       "fechaApertura": "2026-11-02",
       "limiteRetiroDiario": 3000000
@@ -144,6 +144,28 @@
       "tipo": "corriente",
       "limiteRetiroDiario": 3000000,
       "id": 6
+    },
+    {
+      "moneda": "COP",
+      "saldo": 19999720000,
+      "estado": "activa",
+      "fechaApertura": "2026-12-15",
+      "usuarioId": 5,
+      "numero": "4001-0000-0007",
+      "tipo": "ahorros",
+      "limiteRetiroDiario": 2000000,
+      "id": 7
+    },
+    {
+      "moneda": "COP",
+      "saldo": 0,
+      "estado": "activa",
+      "fechaApertura": "2026-12-15",
+      "usuarioId": 5,
+      "numero": "4001-0000-0008",
+      "tipo": "ahorros",
+      "limiteRetiroDiario": 2000000,
+      "id": 8
     }
   ],
   "movimientos": [
@@ -315,6 +337,52 @@
       "saldoPosterior": 680000,
       "descripcion": "Pago recibo de internet y TV",
       "referencia": "PAG-0003"
+    },
+    {
+      "fecha": "2026-12-15T15:11:09",
+      "descripcion": "Depósito en cuenta",
+      "monto": 20000000000,
+      "referencia": "OP-66c7adc7-3336-49c7-b1f4-5875ac7c5d38",
+      "cuentaId": 7,
+      "tipo": "deposito",
+      "saldoPosterior": 20000000000,
+      "naturaleza": "credito",
+      "id": 16
+    },
+    {
+      "fecha": "2026-12-15T15:11:55",
+      "descripcion": "Retiro de cuenta",
+      "monto": 200000,
+      "referencia": "OP-f410d5e6-03e3-49d1-97d6-976437eb84a7",
+      "cuentaId": 7,
+      "tipo": "retiro",
+      "saldoPosterior": 19999800000,
+      "naturaleza": "debito",
+      "id": 17
+    },
+    {
+      "fecha": "2026-12-15T15:18:07",
+      "descripcion": "Transferencia enviada",
+      "monto": 80000,
+      "referencia": "OP-e9df74c6-ecd3-4a3d-ade0-1172007d15a7",
+      "cuentaId": 7,
+      "cuentaContraparteId": 2,
+      "tipo": "transferencia_enviada",
+      "saldoPosterior": 19999720000,
+      "naturaleza": "debito",
+      "id": 18
+    },
+    {
+      "fecha": "2026-12-15T15:18:07",
+      "descripcion": "Transferencia recibida",
+      "monto": 80000,
+      "referencia": "OP-e9df74c6-ecd3-4a3d-ade0-1172007d15a7",
+      "cuentaId": 2,
+      "cuentaContraparteId": 7,
+      "tipo": "transferencia_recibida",
+      "saldoPosterior": 760000,
+      "naturaleza": "credito",
+      "id": 19
     }
   ],
   "estadosCuenta": [

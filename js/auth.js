@@ -1,4 +1,4 @@
-import { crearUsuario, obtenerUsuarios } from "./api.js";
+import { crearUsuario, hashearPassword, obtenerUsuarios } from "./api.js";
 import { alerta, mostrarError, mostrarExito } from "./ui.js";
 import { guardarSesion, obtenerNombrePagina, redirigirSiAutenticado } from "./session.js";
 
@@ -315,7 +315,7 @@ function inicializarLogin(form) {
 
     try {
       const usuarios = await obtenerUsuarios();
-      const usuario = validarCredenciales(identificador, password, usuarios);
+      const usuario = validarCredenciales(identificador, await hashearPassword(password), usuarios);
 
       if (!usuario) {
         await mostrarError(

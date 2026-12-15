@@ -141,7 +141,13 @@ export function obtenerMenoresACargo(tutorId) {
   return get(`${ENDPOINTS.usuarios}${query({ tutorId })}`);
 }
 
-export function crearUsuario(datos) {
+export async function hashearPassword(password) {
+  const bytes = new TextEncoder().encode(String(password ?? ""));
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export async function crearUsuario(datos) {
   validar(datos?.nombre && datos?.apellido, "El nombre y el apellido son obligatorios.");
   validar(datos?.email?.includes("@"), "El correo no es válido.");
   validar(datos?.numeroDocumento, "El número de documento es obligatorio.");
@@ -152,13 +158,16 @@ export function crearUsuario(datos) {
     tutorId: null,
     fechaRegistro: fechaActual().slice(0, 10),
     ...sinId(datos),
-    email: datos.email.trim().toLowerCase()
+    email: datos.email.trim().toLowerCase(),
+    password: await hashearPassword(datos.password)
   });
 }
 
-export function actualizarUsuario(id, cambios) {
+export async function actualizarUsuario(id, cambios) {
   validarId(id, "id de usuario");
-  return patch(`${ENDPOINTS.usuarios}/${id}`, sinId(cambios));
+  const datos = sinId(cambios);
+  if (datos.password !== undefined) datos.password = await hashearPassword(datos.password);
+  return patch(`${ENDPOINTS.usuarios}/${id}`, datos);
 }
 
 export function obtenerCuentas() {

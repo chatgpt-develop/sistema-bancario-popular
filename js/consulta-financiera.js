@@ -29,3 +29,16 @@ export function filtrarMovimientos(movimientos, { cuenta, tipo, desde, hasta }) 
       && (!hasta || dia <= hasta);
   });
 }
+
+export const MOVIMIENTOS_POR_PAGINA = 10;
+
+export function paginarMovimientos(movimientos, pagina) {
+  const totalPaginas = Math.max(1, Math.ceil(movimientos.length / MOVIMIENTOS_POR_PAGINA));
+  const paginaActual = Math.max(1, Math.min(pagina, totalPaginas));
+  const inicio = (paginaActual - 1) * MOVIMIENTOS_POR_PAGINA;
+  return {
+    filas: movimientos.slice(inicio, inicio + MOVIMIENTOS_POR_PAGINA),
+    paginaActual,
+    totalPaginas
+  };
+}

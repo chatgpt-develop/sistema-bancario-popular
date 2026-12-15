@@ -161,4 +161,6 @@
   }
   .fin-filtros [aria-invalid="true"] { border-color: var(--color-error); }
   .fin-error { grid-column: 1 / -1; color: var(--color-error); }
+  .fin-paginacion { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: .65rem; margin-top: 1rem; }
+  .fin-paginacion button:disabled { opacity: .55; }
 }

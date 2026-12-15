@@ -1,4 +1,4 @@
-import { TIPOS_CUENTA, TIPOS_MOVIMIENTO } from "./api.js";
+import { NATURALEZAS, NATURALEZA_POR_TIPO, TIPOS_CUENTA, TIPOS_MOVIMIENTO } from "./api.js";
 
 const monedaCOP = new Intl.NumberFormat("es-CO", {
   style: "currency", currency: "COP", currencyDisplay: "code",
@@ -34,4 +34,15 @@ export function formatearFecha(fecha) {
 export function enmascararCuenta(numero) {
   const digitos = String(numero ?? "").replace(/\D/g, "");
   return digitos.length > 4 ? "•••• " + digitos.slice(-4) : "••••";
+}
+
+export function presentarMonto(movimiento) {
+  const naturaleza = movimiento.naturaleza ?? NATURALEZA_POR_TIPO[movimiento.tipo];
+  if (naturaleza === NATURALEZAS.CREDITO) {
+    return { valor: "+" + formatearMoneda(movimiento.monto), texto: "Ingreso", clase: "ingreso" };
+  }
+  if (naturaleza === NATURALEZAS.DEBITO) {
+    return { valor: "−" + formatearMoneda(movimiento.monto), texto: "Egreso", clase: "egreso" };
+  }
+  return { valor: formatearMoneda(movimiento.monto), texto: "", clase: "" };
 }

@@ -1,4 +1,4 @@
-import { actualizarUsuario, obtenerUsuarioPorId, obtenerUsuarios } from "./api.js";
+import { actualizarUsuario, hashearPassword, obtenerUsuarioPorId, obtenerUsuarios } from "./api.js";
 import {
   REGEX_EMAIL,
   REGEX_NOMBRE,
@@ -405,7 +405,7 @@ async function iniciarPerfil() {
 
       try {
         const usuarioServidor = await obtenerUsuarioPorId(usuarioActual.id);
-        if (!verificarPasswordActual(passwordActual, usuarioServidor)) {
+        if (!verificarPasswordActual(await hashearPassword(passwordActual), usuarioServidor)) {
           await mostrarError(
             "La contraseña actual ingresada es incorrecta.",
             "Contraseña incorrecta"

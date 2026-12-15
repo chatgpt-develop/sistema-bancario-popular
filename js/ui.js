@@ -1,3 +1,4 @@
+import "animate.css";
 import Swal from "sweetalert2";
 import { ApiError, CODIGOS_ERROR } from "./api.js";
 
@@ -58,4 +59,17 @@ export async function confirmar(mensaje, titulo = "¿Estás seguro?", textoConfi
     reverseButtons: true
   });
   return isConfirmed;
+}
+
+export function animarElemento(elemento, animacion = "animate__headShake") {
+  if (!elemento || typeof elemento.classList === "undefined") return;
+  const clases = ["animate__animated", animacion, "animate__faster"];
+  elemento.classList.remove(...clases);
+  void elemento.offsetWidth;
+  elemento.classList.add(...clases);
+  elemento.addEventListener(
+    "animationend",
+    () => elemento.classList.remove(...clases),
+    { once: true }
+  );
 }

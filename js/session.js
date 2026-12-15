@@ -1,8 +1,9 @@
 import { confirmar, mostrarExito } from "./ui.js";
+import "./mobile-app.js";
 
 export const SESSION_KEY = "banco_raiz_sesion";
 
-const PAGINAS_PUBLICAS = new Set(["login.html", "registro.html"]);
+const PAGINAS_PUBLICAS = new Set(["", "index.html", "login.html", "registro.html"]);
 
 export function sanitizarUsuario(usuario) {
   const { password, ...datosPublicos } = usuario;

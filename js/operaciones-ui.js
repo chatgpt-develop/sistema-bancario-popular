@@ -85,7 +85,15 @@ export function iniciarFormulario(tipo, configurarDestino = () => ({})) {
       llenarCuentas(origen, cuentas);
       mostrarSaldo();
       destino.actualizar?.();
-      await mostrarExito(`Operación realizada por ${formatearMoneda(resultado.monto)}. Nuevo saldo de la cuenta seleccionada: ${formatearMoneda(saldoNuevo)}.`);
+      const etiquetasTipo = { deposito: "Depósito", retiro: "Retiro", transferencia: "Transferencia" };
+      const detalleComprobante = [
+        `${etiquetasTipo[resultado.tipo] ?? "Operación"} por ${formatearMoneda(resultado.monto)}.`,
+        `Referencia: ${resultado.referencia}.`,
+        `${resultado.tipo === "deposito" ? "Cuenta abonada" : "Cuenta de origen"}: ${enmascararCuenta(resultado.origen.numero)}.`,
+        ...(resultado.destino ? [`Cuenta de destino: ${enmascararCuenta(resultado.destino.numero)}.`] : []),
+        `Nuevo saldo disponible: ${formatearMoneda(saldoNuevo)}.`
+      ].join(" ");
+      await mostrarExito(detalleComprobante, "Comprobante de operación");
       await cargarCuentas();
       if (!reintentar.hidden) return;
       estado.textContent = "Operación realizada correctamente.";

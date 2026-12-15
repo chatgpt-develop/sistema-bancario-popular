@@ -1,5 +1,5 @@
 import { crearUsuario, hashearPassword, obtenerUsuarios } from "./api.js";
-import { alerta, mostrarError, mostrarExito } from "./ui.js";
+import { alerta, animarElemento, mostrarError, mostrarExito } from "./ui.js";
 import { guardarSesion, obtenerNombrePagina, redirigirSiAutenticado } from "./session.js";
 
 export {
@@ -230,6 +230,7 @@ function inicializarRegistro(form) {
     });
 
     if (!validacion.valido) {
+      animarElemento(form, "animate__headShake");
       if (validacion.codigo === "MENOR_DE_EDAD") {
         await alerta.fire({
           icon: "warning",
@@ -304,6 +305,7 @@ function inicializarLogin(form) {
     const recordar = formData.get("recordar") === "on";
 
     if (!identificador || !password) {
+      animarElemento(form, "animate__headShake");
       await mostrarError(
         "Ingresa tu documento o correo electrónico y tu contraseña.",
         "Campos obligatorios"
@@ -318,6 +320,7 @@ function inicializarLogin(form) {
       const usuario = validarCredenciales(identificador, await hashearPassword(password), usuarios);
 
       if (!usuario) {
+        animarElemento(form, "animate__headShake");
         await mostrarError(
           "El documento, correo o contraseña son incorrectos.",
           "Credenciales inválidas"

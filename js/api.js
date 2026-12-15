@@ -107,7 +107,8 @@ function validar(condicion, mensaje) {
 }
 
 function validarId(id, nombre = "id") {
-  validar(Number.isInteger(Number(id)) && Number(id) > 0, `El ${nombre} no es válido.`);
+  const esTexto = typeof id === "number" || typeof id === "string";
+  validar(esTexto && /^[1-9]\d*$/.test(String(id)), `El ${nombre} no es válido.`);
 }
 
 function sinId(cambios = {}) {

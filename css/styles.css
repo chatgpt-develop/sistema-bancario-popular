@@ -75,7 +75,7 @@
   .fin-seccion { margin-top: 1.6rem; }
   .fin-seccion > h2 { margin-bottom: .65rem; }
 
-  .finanzas [hidden] { display: none; }
+  .finanzas [hidden] { display: none !important; }
   .fin-resumen {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));

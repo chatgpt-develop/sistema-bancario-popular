@@ -7,27 +7,60 @@
   <link rel="stylesheet" href="../css/styles.css">
   <script type="module" src="../js/dashboard.js"></script>
 </head>
-<body class="finanzas">
+<body class="finanzas min-h-screen flex flex-col bg-fondo text-primario-oscuro">
   <a class="fin-salto" href="#contenido">Saltar al contenido</a>
-  <header class="fin-barra">
+
+  <!-- Franja superior institucional estilo Banco Popular -->
+  <div class="bg-primario-oscuro text-white/90 text-xs">
+    <div class="fin-contenedor flex flex-wrap items-center justify-between gap-2 py-2">
+      <p class="flex items-center gap-2 font-medium">
+        <span class="inline-block h-2 w-2 rounded-full bg-acento" aria-hidden="true"></span>
+        Personas · Zona Transaccional Segura · Resumen
+      </p>
+      <p class="flex items-center gap-1.5 text-white/75">
+        <svg class="h-3.5 w-3.5 text-acento shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        Conexión protegida · Prototipo académico
+      </p>
+    </div>
+  </div>
+
+  <!-- Encabezado principal institucional -->
+  <header class="fin-barra border-b-4 border-acento shadow-sm">
     <div class="fin-contenedor fin-barra-interior">
       <a class="fin-marca" href="./dashboard.html" data-mantener-demo>
-        <span class="fin-logo" aria-hidden="true">R</span>
-        Banco Raíz
+        <span class="fin-logo shadow-sm" aria-hidden="true">R</span>
+        <span class="flex flex-col leading-tight">
+          <span class="text-lg font-extrabold tracking-tight text-white">Banco Raíz</span>
+          <span class="text-[11px] font-medium text-white/80">Banca Personas</span>
+        </span>
       </a>
-      <nav aria-label="Banca personal">
-        <a href="./dashboard.html" aria-current="page" data-mantener-demo>Resumen</a>
-        <a href="./historial.html" data-mantener-demo>Historial</a>
-        <a href="./cuentas.html" data-requiere-sesion hidden>Mis cuentas</a>
-        <a href="./perfil.html" data-requiere-sesion hidden>Mi perfil</a>
-        <button type="button" data-logout data-requiere-sesion hidden
-          class="border-white/30 text-white hover:bg-white/10">
+      <nav aria-label="Banca personal" class="flex items-center gap-4 text-sm font-semibold">
+        <a href="./dashboard.html" aria-current="page" data-mantener-demo class="text-white">Resumen</a>
+        <a href="./cuentas.html" data-requiere-sesion hidden class="text-white/85 hover:text-white transition-colors">Mis cuentas</a>
+        <a href="./historial.html" data-mantener-demo class="text-white/85 hover:text-white transition-colors">Historial</a>
+        <a href="./perfil.html" data-requiere-sesion hidden class="text-white/85 hover:text-white transition-colors">Mi perfil</a>
+        <button
+          type="button"
+          id="btn-logout"
+          data-logout
+          data-requiere-sesion
+          hidden
+          class="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-transparent px-4 py-1.5 min-h-0 text-xs font-bold text-white hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
           Cerrar sesión
         </button>
       </nav>
     </div>
   </header>
-  <main class="fin-contenedor fin-principal" id="contenido">
+  <main class="fin-contenedor fin-principal flex-1" id="contenido">
     <p class="fin-aviso" id="demo" hidden>Modo de prueba con datos ficticios</p>
     <h1 id="saludo">Resumen de tus cuentas</h1>
     <p id="estado" role="status">Cargando tu resumen…</p>
@@ -66,5 +99,13 @@
       </section>
     </div>
   </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="bg-primario-oscuro text-white/75 text-xs">
+    <div class="fin-contenedor flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Banco Raíz · Prototipo académico inspirado en Banco Popular de Colombia</p>
+      <p class="text-white/60">Línea de atención simulada · Seguridad Digital</p>
+    </div>
+  </footer>
 </body>
 </html>

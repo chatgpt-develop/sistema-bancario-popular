@@ -1,5 +1,6 @@
 import { obtenerUsuarioPorId } from "./api.js";
 import { enmascararCuenta, formatearFecha, presentarMonto, tiposMovimiento } from "./formatters.js";
+import "./mobile-app.js";
 
 const rutasEquipo = import.meta.glob([
   "../pages/depositar.html",

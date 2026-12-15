@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#104F61">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="../assets/icon/pestaña-icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon/pestaña-icon.png">
   <title>Depositar | Banco Raíz</title>
   <link rel="stylesheet" href="../css/styles.css">
   <script type="module" src="../js/depositos.js"></script>
@@ -17,7 +21,7 @@
         <span class="inline-block h-2 w-2 rounded-full bg-acento" aria-hidden="true"></span>
         Personas · Zona Transaccional Segura · Depositar
       </p>
-      <p class="flex items-center gap-1.5 text-white/75">
+      <p class="hidden sm:flex items-center gap-1.5 text-white/75">
         <svg class="h-3.5 w-3.5 text-acento shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="4" y="11" width="16" height="10" rx="2" />
           <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -31,11 +35,7 @@
   <header class="fin-barra border-b-4 border-acento shadow-sm">
     <div class="fin-contenedor fin-barra-interior">
       <a class="fin-marca" href="./dashboard.html">
-        <span class="fin-logo shadow-sm" aria-hidden="true">R</span>
-        <span class="flex flex-col leading-tight">
-          <span class="text-lg font-extrabold tracking-tight text-white">Banco Raíz</span>
-          <span class="text-[11px] font-medium text-white/80">Banca Personas</span>
-        </span>
+        <img src="../assets/img/icono-nav-bar.png" alt="Banco Raíz" class="fin-logo-img">
       </a>
       <nav aria-label="Banca personal" class="flex items-center gap-4 text-sm font-semibold">
         <a href="./dashboard.html" class="text-white/85 hover:text-white transition-colors">Resumen</a>

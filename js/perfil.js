@@ -8,7 +8,7 @@ import {
   validarMayoriaEdad
 } from "./auth.js";
 import { actualizarSesion, obtenerNombrePagina, obtenerSesion, protegerRuta } from "./session.js";
-import { mostrarError, mostrarExito, notificar } from "./ui.js";
+import { animarElemento, mostrarError, mostrarExito, notificar } from "./ui.js";
 
 const ETIQUETAS_DOCUMENTO = Object.freeze({
   CC: "Cédula de Ciudadanía (CC)",
@@ -339,6 +339,7 @@ async function iniciarPerfil() {
       );
 
       if (!validacion.valido) {
+        animarElemento(formPerfil, "animate__headShake");
         await mostrarError(validacion.error, "Datos inválidos");
         return;
       }
@@ -366,6 +367,7 @@ async function iniciarPerfil() {
         usuarioActual = usuarioActualizado;
         actualizarSesion(usuarioActualizado);
         renderizarPerfil(usuarioActualizado);
+        animarElemento(document.getElementById("perfil-hero"), "animate__pulse");
         await mostrarExito(
           "Tus datos personales se actualizaron correctamente.",
           "Perfil actualizado"
@@ -397,6 +399,7 @@ async function iniciarPerfil() {
       });
 
       if (!validacion.valido) {
+        animarElemento(formPassword, "animate__headShake");
         await mostrarError(validacion.error, "Contraseña inválida");
         return;
       }
@@ -406,6 +409,7 @@ async function iniciarPerfil() {
       try {
         const usuarioServidor = await obtenerUsuarioPorId(usuarioActual.id);
         if (!verificarPasswordActual(await hashearPassword(passwordActual), usuarioServidor)) {
+          animarElemento(formPassword, "animate__headShake");
           await mostrarError(
             "La contraseña actual ingresada es incorrecta.",
             "Contraseña incorrecta"

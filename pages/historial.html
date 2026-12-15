@@ -34,7 +34,10 @@
         <label>Tipo
           <select name="tipo"><option value="">Todos los tipos</option></select>
         </label>
+        <label>Desde <input type="date" name="desde" aria-describedby="error-fechas"></label>
+        <label>Hasta <input type="date" name="hasta" aria-describedby="error-fechas"></label>
         <button type="reset">Limpiar filtros</button>
+        <p id="error-fechas" class="fin-error" role="alert" hidden></p>
       </form>
       <section class="fin-seccion" aria-labelledby="titulo-resultados">
         <h2 id="titulo-resultados">Movimientos</h2>

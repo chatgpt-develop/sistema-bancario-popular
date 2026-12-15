@@ -20,9 +20,12 @@ export function saldoConsolidado(cuentas) {
   return cuentas.reduce((total, cuenta) => total + Math.round(cuenta.saldo * 100), 0) / 100;
 }
 
-export function filtrarMovimientos(movimientos, { cuenta, tipo }) {
+export function filtrarMovimientos(movimientos, { cuenta, tipo, desde, hasta }) {
   return movimientos.filter((movimiento) => {
+    const dia = movimiento.fecha.slice(0, 10);
     return (!cuenta || String(movimiento.cuentaId) === cuenta)
-      && (!tipo || movimiento.tipo === tipo);
+      && (!tipo || movimiento.tipo === tipo)
+      && (!desde || dia >= desde)
+      && (!hasta || dia <= hasta);
   });
 }

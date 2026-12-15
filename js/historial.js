@@ -1,20 +1,39 @@
-import { cargarCuentas, cargarMovimientos } from "./consulta-financiera.js";
+import { cargarCuentas, cargarMovimientos, filtrarMovimientos } from "./consulta-financiera.js";
+import { enmascararCuenta, tiposCuenta } from "./formatters.js";
 import { elemento, filaMovimiento, iniciarVista } from "./finanzas-ui.js";
 
-const estado = elemento("estado");
+const formulario = elemento("filtros");
 
-void iniciarVista(estado, async (usuario) => {
+void iniciarVista(elemento("estado"), async (usuario) => {
   const cuentas = await cargarCuentas(usuario.id);
   const movimientos = await cargarMovimientos(cuentas);
 
-  if (movimientos.length === 0) {
-    estado.textContent = cuentas.length === 0
-      ? "Aún no tienes cuentas para consultar."
-      : "Aún no tienes movimientos.";
-    return;
+  for (const cuenta of cuentas) {
+    const tipo = tiposCuenta[cuenta.tipo] ?? "Cuenta";
+    formulario.elements.cuenta.add(new Option(tipo + " " + enmascararCuenta(cuenta.numero), cuenta.id));
   }
 
-  elemento("movimientos").replaceChildren(...movimientos.map(filaMovimiento));
-  elemento("tabla").hidden = false;
-  estado.textContent = "";
+  function mostrarResultados() {
+    const filtros = Object.fromEntries(new FormData(formulario));
+    const filtrados = filtrarMovimientos(movimientos, filtros);
+    elemento("movimientos").replaceChildren(...filtrados.map(filaMovimiento));
+    elemento("tabla").hidden = filtrados.length === 0;
+    const resumen = filtrados.length === 1 ? "1 movimiento" : filtrados.length + " movimientos";
+    elemento("resultados").textContent = filtrados.length ? resumen
+        : cuentas.length === 0 ? "Aún no tienes cuentas para consultar."
+          : "No hay movimientos para los filtros seleccionados.";
+  }
+
+  formulario.addEventListener("submit", (evento) => evento.preventDefault());
+  formulario.addEventListener("change", mostrarResultados);
+  formulario.addEventListener("reset", (evento) => {
+    evento.preventDefault();
+    for (const nombre of ["cuenta"]) {
+      formulario.elements[nombre].value = "";
+    }
+    mostrarResultados();
+  });
+  elemento("estado").textContent = "";
+  elemento("historial").hidden = false;
+  mostrarResultados();
 });

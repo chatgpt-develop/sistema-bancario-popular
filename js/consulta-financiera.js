@@ -19,3 +19,7 @@ export function saldoConsolidado(cuentas) {
   // Sumar centavos evita acumular residuos de punto flotante en el total.
   return cuentas.reduce((total, cuenta) => total + Math.round(cuenta.saldo * 100), 0) / 100;
 }
+
+export function filtrarMovimientos(movimientos, { cuenta }) {
+  return movimientos.filter((movimiento) => !cuenta || String(movimiento.cuentaId) === cuenta);
+}

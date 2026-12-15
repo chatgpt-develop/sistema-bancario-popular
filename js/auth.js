@@ -1,11 +1,12 @@
 import { crearUsuario, obtenerUsuarios } from "./api.js";
 import { alerta, mostrarError, mostrarExito } from "./ui.js";
-import { guardarSesion, redirigirSiAutenticado } from "./session.js";
+import { guardarSesion, obtenerNombrePagina, redirigirSiAutenticado } from "./session.js";
 
 export {
   SESSION_KEY,
   sanitizarUsuario,
   guardarSesion,
+  actualizarSesion,
   obtenerSesion,
   estaAutenticado,
   eliminarSesion,
@@ -14,10 +15,10 @@ export {
   cerrarSesion
 } from "./session.js";
 
-const REGEX_NOMBRE = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
-const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const REGEX_TELEFONO = /^\d{7,10}$/;
-const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+export const REGEX_NOMBRE = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
+export const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const REGEX_TELEFONO = /^\d{7,10}$/;
+export const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
 export function calcularEdad(fechaNacimiento, fechaReferencia = new Date()) {
   if (typeof fechaNacimiento !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(fechaNacimiento.trim())) {
@@ -345,16 +346,19 @@ function cuandoEsteListo(fn) {
 }
 
 if (typeof window !== "undefined" && typeof document !== "undefined") {
-  const yaAutenticado = redirigirSiAutenticado();
-  if (!yaAutenticado) {
-    cuandoEsteListo(() => {
-      inicializarVisibilidadPassword();
+  const paginaActual = obtenerNombrePagina();
+  if (paginaActual === "login.html" || paginaActual === "registro.html") {
+    const yaAutenticado = redirigirSiAutenticado();
+    if (!yaAutenticado) {
+      cuandoEsteListo(() => {
+        inicializarVisibilidadPassword();
 
-      const registerForm = document.getElementById("register-form");
-      if (registerForm) inicializarRegistro(registerForm);
+        const registerForm = document.getElementById("register-form");
+        if (registerForm) inicializarRegistro(registerForm);
 
-      const loginForm = document.getElementById("login-form");
-      if (loginForm) inicializarLogin(loginForm);
-    });
+        const loginForm = document.getElementById("login-form");
+        if (loginForm) inicializarLogin(loginForm);
+      });
+    }
   }
 }

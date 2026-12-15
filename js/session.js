@@ -20,6 +20,23 @@ export function guardarSesion(usuario, recordar = true) {
   return sesion;
 }
 
+export function actualizarSesion(usuario) {
+  if (typeof window === "undefined") return sanitizarUsuario(usuario);
+
+  const enLocal = window.localStorage.getItem(SESSION_KEY) !== null;
+  const enSession = window.sessionStorage.getItem(SESSION_KEY) !== null;
+  const sesionPrevia = obtenerSesion();
+  const sesionActualizada = {
+    ...sanitizarUsuario(usuario),
+    inicioSesion: sesionPrevia?.inicioSesion ?? new Date().toISOString()
+  };
+
+  const almacenamiento = !enLocal && enSession ? window.sessionStorage : window.localStorage;
+  eliminarSesion();
+  almacenamiento.setItem(SESSION_KEY, JSON.stringify(sesionActualizada));
+  return sesionActualizada;
+}
+
 export function obtenerSesion() {
   if (typeof window === "undefined") return null;
 

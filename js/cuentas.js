@@ -315,7 +315,7 @@ export function renderizarDetalleCuenta(contenedor, cuenta) {
   titulo.id = "titulo-detalle";
   resumen.append(titulo, crear("p", "", formatearCOP(cuenta.saldo)));
 
-  const datos = crear("dl", "fin-cuenta mt-6");
+  const datos = crear("dl", "fin-cuenta mt-6 justify-items-stretch");
   datos.append(
     crearDato("Número de cuenta", cuenta.numero),
     crearDato("Estado", bloqueada ? "Bloqueada" : "Activa"),
@@ -530,7 +530,7 @@ export function renderizarMovimientos(seccion, movimientos) {
     return;
   }
 
-  const lista = crear("ul", "fin-cuenta");
+  const lista = crear("ul", "fin-cuenta justify-items-stretch");
   lista.append(...movimientos.map(crearFilaMovimiento));
   seccion.replaceChildren(titulo, lista);
 }

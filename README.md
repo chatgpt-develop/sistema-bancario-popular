@@ -245,6 +245,14 @@ Consulta [evidencias de Jira](docs/evidencias/README.md). Allí se indica la ubi
 
 Las imágenes de la aplicación se organizan en [docs/capturas/](docs/capturas/README.md). Las capturas originales de cuentas del equipo se conservan en [docs/capturas-cuentas/](docs/capturas-cuentas/).
 
+### Home
+
+![Home](docs/capturas/home.png)
+
+### Dashboard
+
+![Dashboard](docs/capturas/dashboard.png)
+
 ### Inicio de sesión
 
 ![Inicio de sesión de Banco Raíz](docs/capturas-cuentas/01-login.png)
@@ -253,15 +261,17 @@ Las imágenes de la aplicación se organizan en [docs/capturas/](docs/capturas/R
 
 ![Listado de cuentas](docs/capturas-cuentas/02-listado-cuentas.png)
 
-Las capturas adicionales se podrán incorporar a la galería indicada sin cambiar el código de la aplicación.
+### Transferir 
+
+![Transferir](docs/capturas/transferir.png)
 
 ## 13. Video demostrativo
 
 **Duración requerida:** 5 a 8 minutos. El video debe mostrar los flujos principales del sistema y un recorrido breve por Jira.
 
-Enlace del video: por incorporar cuando el equipo termine de grabarlo y comparta su URL con acceso para el docente.
 
-<!-- Reemplazar la línea anterior por: [Ver video demostrativo](URL_DEL_VIDEO) -->
+
+<!-- Colocar la URL del video) -->
 
 ## 14. Retrospectiva
 

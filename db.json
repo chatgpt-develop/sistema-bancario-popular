@@ -59,6 +59,21 @@
       "telefono": "315657657",
       "password": "773f09c18e13470c7ef819a0899aa0d9d82a1bfca3a66dbf04d1cf7d925195b7",
       "id": 4
+    },
+    {
+      "rol": "cliente",
+      "esMenor": false,
+      "tutorId": null,
+      "fechaRegistro": "2026-12-16",
+      "nombre": "Jolen",
+      "apellido": "Martines",
+      "tipoDocumento": "CC",
+      "numeroDocumento": "2054865491",
+      "fechaNacimiento": "2000-12-16",
+      "email": "jolen@gmail.com",
+      "telefono": "3002005001",
+      "password": "0f6f904c6b100adb9e5c71b0250220bb788c59d66480e20592207e20e8dc762d",
+      "id": 5
     }
   ],
   "cuentas": [

@@ -1,0 +1,19 @@
+{
+  "name": "Banco Raíz · Banca Digital Personas",
+  "short_name": "Banco Raíz",
+  "description": "Prototipo móvil y web de banca digital inspirado en Banco Popular de Colombia.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F8F8",
+  "theme_color": "#104F61",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

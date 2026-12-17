@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#104F61" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../assets/icon/pestaña-icon.png" />
+  <link rel="apple-touch-icon" href="../assets/icon/pestaña-icon.png" />
+  <title>Zona Transaccional · Iniciar Sesión | Banco Raíz</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</head>
+<body class="finanzas min-h-screen flex flex-col bg-fondo text-primario-oscuro">
+  <a class="fin-salto" href="#contenido">Saltar al contenido</a>
+
+  <!-- Franja superior institucional -->
+  <div class="bg-primario-oscuro text-white/90 text-xs">
+    <div class="fin-contenedor flex flex-wrap items-center justify-between gap-2 py-2">
+      <p class="flex items-center gap-2 font-medium">
+        <span class="inline-block h-2 w-2 rounded-full bg-acento" aria-hidden="true"></span>
+        Personas · Zona Transaccional Segura
+      </p>
+      <p class="hidden sm:flex items-center gap-1.5 text-white/75">
+        <svg class="h-3.5 w-3.5 text-acento shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        Conexión protegida · Prototipo académico
+      </p>
+    </div>
+  </div>
+
+  <!-- Encabezado principal -->
+  <header class="fin-barra border-b-4 border-acento shadow-sm">
+    <div class="fin-contenedor fin-barra-interior">
+      <a class="fin-marca" href="./login.html">
+        <img src="../assets/img/icono-nav-bar.png" alt="Banco Raíz" class="fin-logo-img" />
+      </a>
+      <nav aria-label="Acceso" class="flex items-center gap-5 text-sm font-semibold">
+        <a href="./login.html" aria-current="page" class="text-white">Iniciar sesión</a>
+        <a href="./registro.html" class="text-white/85 hover:text-white transition-colors">Crear cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal estilo Zona Transaccional Banco Popular -->
+  <main class="fin-contenedor fin-principal flex-1 flex items-center py-8 sm:py-12" id="contenido">
+    <div class="grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+
+      <!-- Panel izquierdo institucional -->
+      <section
+        aria-label="Bienvenida y seguridad"
+        class="order-2 lg:order-1 relative overflow-hidden rounded-3xl bg-gradient-to-br from-primario via-primario to-primario-oscuro p-6 text-white shadow-lg sm:p-9 lg:col-span-6 flex flex-col justify-between"
+      >
+        <!-- Acentos geométricos inspirados en la nueva identidad visual -->
+        <div class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-acento/15 blur-2xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-secundario/15 blur-2xl" aria-hidden="true"></div>
+
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold tracking-wide text-acento ring-1 ring-white/15">
+            <span class="h-1.5 w-1.5 rounded-full bg-acento" aria-hidden="true"></span>
+            ZONA TRANSACCIONAL PERSONAS
+          </span>
+
+          <h1 class="!mt-5 !mb-3 !text-3xl sm:!text-4xl font-extrabold tracking-tight text-white leading-tight">
+            Hoy se puede manejar tu plata de forma fácil y segura
+          </h1>
+          <div class="mb-5 flex items-center gap-2" aria-hidden="true">
+            <span class="h-1.5 w-14 rounded-full bg-acento"></span>
+            <span class="h-1.5 w-6 rounded-full bg-secundario"></span>
+          </div>
+          <p class="max-w-md text-sm sm:text-base text-white/85 leading-relaxed">
+            Consulta tus cuentas, revisa tus movimientos en tiempo real y gestiona tus productos desde un solo lugar.
+          </p>
+        </div>
+
+        <!-- Recomendaciones de seguridad bancaria -->
+        <div class="relative z-10 mt-8 rounded-2xl bg-primario-oscuro/70 p-5 ring-1 ring-white/12">
+          <h2 class="mb-3 flex items-center gap-2 !text-sm font-bold uppercase tracking-wider text-acento">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Recomendaciones de seguridad
+          </h2>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-white/85">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+              <span>Nunca compartas tu contraseña ni códigos de acceso por llamadas, WhatsApp o correo.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+              <span>Verifica siempre que estés ingresando desde el portal oficial de Banco Raíz.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+              <span>Al terminar tus operaciones, utiliza el botón <strong>Cerrar sesión</strong>.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Panel derecho: tarjeta de inicio de sesión -->
+      <section
+        aria-labelledby="titulo-login"
+        class="order-1 lg:order-2 animate__animated animate__fadeInUp animate__faster rounded-3xl border border-[#d5e1e3] bg-white p-5 shadow-md sm:p-9 lg:col-span-6 flex flex-col justify-center"
+      >
+        <!-- Pestañas superiores estilo portal bancario -->
+        <div class="mb-6 flex border-b border-slate-200" role="tablist" aria-label="Tipo de acceso">
+          <a
+            href="./login.html"
+            aria-current="page"
+            class="flex-1 border-b-3 border-secundario pb-3 text-center text-sm font-bold text-primario-oscuro"
+          >
+            Iniciar sesión
+          </a>
+          <a
+            href="./registro.html"
+            class="flex-1 border-b-3 border-transparent pb-3 text-center text-sm font-semibold text-slate-500 hover:text-primario transition-colors"
+          >
+            Crear cuenta nueva
+          </a>
+        </div>
+
+        <div class="mb-6">
+          <h2 id="titulo-login" class="!text-2xl font-extrabold text-primario-oscuro">
+            Ingresa a tu banca en línea
+          </h2>
+          <p class="mt-1 text-sm text-[#425c65]">
+            Escribe tu número de documento o correo electrónico y tu contraseña.
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-5" novalidate>
+          <div>
+            <label for="login-identificador" class="mb-1.5 block text-sm font-bold text-primario-oscuro">
+              Documento o correo electrónico
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="login-identificador"
+                name="identificador"
+                autocomplete="username"
+                placeholder="Ej. 1020304050 o nombre@correo.com"
+                required
+                class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] py-3 pl-10 pr-3.5 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="mb-1.5 block text-sm font-bold text-primario-oscuro">
+              Contraseña
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Ingresa tu contraseña"
+                required
+                class="w-full rounded-xl border border-[#c6d6d9] bg-[#f9fcfc] py-3 pl-10 pr-20 text-sm text-primario-oscuro placeholder:text-slate-400 transition-colors focus:border-primario focus:bg-white focus:outline-none focus:ring-2 focus:ring-primario/20"
+              />
+              <button
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+                class="absolute inset-y-1.5 right-1.5 flex items-center rounded-lg border-0 bg-transparent px-2.5 py-1 min-h-0 text-xs font-bold text-primario hover:bg-fondo transition-colors cursor-pointer"
+              >
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <label for="login-recordar" class="flex items-center gap-2.5 text-sm text-[#425c65] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="login-recordar"
+                name="recordar"
+                checked
+                class="h-4 w-4 rounded border-slate-300 accent-primario"
+              />
+              <span>Mantener sesión iniciada en este equipo</span>
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            class="flex w-full items-center justify-center gap-2 rounded-full border-0 bg-acento px-6 py-3.5 text-sm font-extrabold text-primario-oscuro shadow-sm transition-all hover:bg-[#24b800] active:scale-[0.99] disabled:cursor-wait disabled:opacity-65 cursor-pointer"
+          >
+            <span>Ingresar a la Zona Transaccional</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="mt-6 rounded-2xl border border-[#dce8ea] bg-fondo px-4 py-3.5 text-center text-sm text-[#425c65]">
+          ¿Primera vez en Banco Raíz?
+          <a href="./registro.html" class="ml-1 font-bold text-primario underline decoration-secundario decoration-2 underline-offset-4 hover:text-primario-oscuro">
+            Regístrate aquí
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="bg-primario-oscuro text-white/75 text-xs">
+    <div class="fin-contenedor flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Banco Raíz · Prototipo académico inspirado en Banco Popular de Colombia</p>
+      <p class="text-white/60">Línea de atención simulada · Seguridad Digital</p>
+    </div>
+  </footer>
+</body>
+</html>

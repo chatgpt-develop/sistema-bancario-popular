@@ -1,0 +1,671 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primario: #104f61;
+  --color-primario-oscuro: #0b3540;
+  --color-secundario: #ff9b32;
+  --color-acento: #2bd600;
+  --color-exito: #146b28;
+  --color-error: #b91c1c;
+  --color-advertencia: #a54e00;
+  --color-fondo: #f4f8f8;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fondo text-slate-800 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .finanzas { color: var(--color-primario-oscuro); }
+  .finanzas :focus-visible { outline: 3px solid var(--color-primario); outline-offset: 3px; }
+  .fin-salto { position: absolute; top: .5rem; left: .5rem; z-index: 2; padding: .6rem; background: white; }
+  .fin-salto:not(:focus) { clip-path: inset(50%); }
+  .fin-contenedor { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+  .fin-barra { background: var(--color-primario); color: white; }
+  .fin-barra :focus-visible { outline-color: var(--color-secundario); }
+  .fin-barra-interior, .fin-marca, .fin-barra nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+  .fin-barra-interior { justify-content: space-between; padding-block: .8rem; }
+  .fin-barra nav a { display: inline-block; padding: .5rem .25rem; border-bottom: 2px solid transparent; }
+  .fin-barra nav a[aria-current="page"] { border-bottom-color: var(--color-secundario); }
+  .fin-marca { font-weight: 750; font-size: 1.125rem; }
+  .fin-logo {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border-radius: .55rem;
+    background: var(--color-acento);
+    color: var(--color-primario-oscuro);
+    font-weight: 850;
+  }
+  .fin-logo-img {
+    display: block;
+    height: 2.4rem;
+    width: auto;
+    max-width: 11.5rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .fin-principal { padding-block: clamp(1.25rem, 5vw, 3.25rem); }
+  .fin-aviso { margin-bottom: .35rem; color: #425c65; font-size: .875rem; }
+  .finanzas h1 { margin-bottom: 1.15rem; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 750; letter-spacing: -.035em; }
+  .finanzas h2 { font-size: 1.125rem; font-weight: 700; }
+  .finanzas h3 { font-weight: 700; }
+  .fin-saldo, .fin-cuenta, .fin-panel {
+    min-width: 0;
+    border-radius: 1rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+  .fin-saldo { background: var(--color-primario-oscuro); color: white; border-left: .35rem solid var(--color-acento); }
+  .fin-saldo p {
+    margin-top: .5rem;
+    font-size: clamp(1.5rem, 5vw, 2.6rem);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+  .fin-cuentas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+  .fin-cuenta, .fin-panel, .fin-tabla-scroll { background: white; border: 1px solid #d5e1e3; }
+  .fin-secundario { color: #425c65; }
+  .fin-cuenta-saldo { font-size: 1.15rem; font-weight: 750; }
+  .fin-seccion { margin-top: 1.6rem; }
+  .fin-seccion > h2 { margin-bottom: .65rem; }
+
+  .finanzas [hidden] { display: none !important; }
+  .fin-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+  }
+  .fin-accesos { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
+  .fin-cuenta { display: grid; gap: .4rem; justify-items: start; }
+  .fin-etiqueta { border-radius: 1rem; padding: .2rem .65rem; background: #e5f4e9; color: var(--color-exito); }
+  .fin-etiqueta.bloqueada { background: #fff0d9; color: var(--color-advertencia); }
+  .finanzas button, .fin-accesos a, .fin-cuenta a {
+    display: inline-grid;
+    align-content: center;
+    min-height: 2.75rem;
+    padding: .45rem .75rem;
+    border: 1px solid #d5e1e3;
+    border-radius: .55rem;
+    color: var(--color-primario-oscuro);
+    font-weight: 650;
+  }
+  .finanzas button:hover, .fin-accesos a[href]:hover, .fin-cuenta a[href]:hover { background: #eaf4f4; }
+  .finanzas a[aria-disabled="true"] { background: var(--color-fondo); color: #425c65; }
+  .finanzas small { display: block; font-size: .8rem; font-weight: 400; }
+  .fin-tabla-scroll { overflow-x: auto; border-radius: 1rem; }
+  .fin-tabla-scroll table { width: 100%; min-width: 30rem; }
+  .fin-tabla-scroll th, .fin-tabla-scroll td { padding: .75rem 1rem; text-align: left; vertical-align: top; }
+  .fin-tabla-scroll th { background: #e8f2f2; }
+  .fin-tabla-scroll td { border-top: 1px solid #d5e1e3; }
+  .fin-tabla-scroll th:last-child, .fin-tabla-scroll td:last-child { text-align: right; }
+  .fin-importe { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fin-cuenta-bloqueada { background: #f4f8f8; }
+  .fin-cuenta-bloqueada .fin-cuenta-saldo { color: #425c65; }
+  .fin-etiqueta-bloqueada {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: #fde8e8;
+    color: var(--color-error);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+  .fin-vacio {
+    grid-column: 1 / -1;
+    border: 1px dashed #b7ccd0;
+    border-radius: 1rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    background: white;
+    color: #425c65;
+    text-align: center;
+  }
+  .fin-vacio-titulo { margin-bottom: .25rem; color: var(--color-primario-oscuro); font-weight: 700; }
+  .fin-vacio-error { border-color: var(--color-error); }
+  .fin-vacio-error .fin-vacio-titulo { color: var(--color-error); }
+  .fin-cuentas .fin-tarjeta-resumen { padding: 0; }
+  .fin-cuentas .fin-tarjeta-enlace {
+    display: grid;
+    width: 100%;
+    gap: .4rem;
+    justify-items: start;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 0;
+    border-radius: inherit;
+    font-weight: inherit;
+  }
+  .fin-tarjeta-accion { color: var(--color-primario); font-weight: 700; text-decoration: underline; }
+
+  .fin-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .75rem;
+    align-items: end;
+  }
+  .fin-filtros label { display: grid; gap: .35rem; min-width: 0; font-weight: 650; }
+  .fin-filtros input, .fin-filtros select {
+    min-width: 0;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .45rem .65rem;
+    border: 1px solid #78939b;
+    border-radius: .55rem;
+    background: white;
+    font-weight: 400;
+  }
+  .fin-filtros [aria-invalid="true"] { border-color: var(--color-error); }
+  .fin-error { grid-column: 1 / -1; color: var(--color-error); }
+  .fin-paginacion { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: .65rem; margin-top: 1rem; }
+  .fin-paginacion button:disabled { opacity: .55; }
+  .fin-importe.ingreso { color: var(--color-exito); }
+  .fin-importe.egreso { color: var(--color-error); }
+
+  /* ========================================================================
+     BANCO RAÍZ MOBILE — Experiencia móvil estilo App Banco Popular Colombia
+     ======================================================================== */
+  .br-tabbar,
+  .br-sheet-overlay {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    body.finanzas {
+      overflow-x: clip;
+      -webkit-tap-highlight-color: rgba(16, 79, 97, 0.14);
+    }
+
+    body.finanzas input,
+    body.finanzas select,
+    body.finanzas textarea {
+      font-size: 16px;
+    }
+
+    body.br-con-tabbar {
+      padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.br-sheet-abierto {
+      overflow: hidden;
+    }
+
+    /* Encabezado móvil sticky estilo App Bancaria */
+    .fin-barra {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(11, 53, 64, 0.14);
+    }
+
+    .fin-barra-interior {
+      padding-block: .65rem;
+      gap: .5rem;
+    }
+
+    /* En páginas internas con tabbar inferior, dejamos solo la marca y el botón Salir arriba */
+    body.br-con-tabbar .fin-barra nav > a {
+      display: none !important;
+    }
+
+    body.br-con-tabbar .fin-barra nav {
+      gap: .4rem;
+    }
+
+    /* Barra inferior fija estilo App Banco Popular × Banco Raíz */
+    .br-tabbar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: end;
+      gap: .15rem;
+      padding: .45rem .35rem calc(.5rem + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid #d5e1e3;
+      box-shadow: 0 -6px 24px rgba(11, 53, 64, 0.1);
+    }
+
+    .br-tabbar.br-tabbar-demo {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .br-tab,
+    .br-tabbar .br-tab-fab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .2rem;
+      min-height: 3.1rem;
+      padding: .25rem .15rem;
+      border: 0;
+      border-radius: .75rem;
+      background: transparent;
+      color: #4c6770;
+      font-size: .6875rem;
+      font-weight: 600;
+      line-height: 1.1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color .15s ease, transform .12s ease;
+    }
+
+    .br-tab:hover,
+    .br-tabbar .br-tab-fab:hover {
+      background: transparent;
+    }
+
+    .br-tab:active,
+    .br-tabbar .br-tab-fab:active {
+      transform: scale(0.94);
+    }
+
+    .br-tab-icono {
+      width: 1.3rem;
+      height: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .br-tab.is-activo {
+      color: var(--color-primario);
+      font-weight: 750;
+    }
+
+    .br-tab.is-activo::before {
+      content: "";
+      position: absolute;
+      top: -.45rem;
+      width: 1.75rem;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--color-secundario);
+    }
+
+    /* Botón central elevado "Mover" (toque Banco Raíz) */
+    .br-tabbar .br-tab-fab {
+      margin-top: -1.35rem;
+      color: var(--color-primario-oscuro);
+      font-weight: 750;
+    }
+
+    .br-fab-circulo {
+      display: grid;
+      place-items: center;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 999px;
+      background: var(--color-acento);
+      color: var(--color-primario-oscuro);
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(43, 214, 0, 0.35), 0 2px 6px rgba(11, 53, 64, 0.16);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .br-tab-fab.is-activo .br-fab-circulo {
+      box-shadow: 0 0 0 2px var(--color-secundario), 0 8px 18px rgba(11, 53, 64, 0.22);
+    }
+
+    .br-fab-icono {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    /* Bottom Sheet de operaciones rápidas */
+    .br-sheet-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      background: rgba(11, 53, 64, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .br-sheet-panel {
+      width: 100%;
+      border-radius: 1.5rem 1.5rem 0 0;
+      background: #ffffff;
+      padding: .75rem 1.15rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 32px rgba(11, 53, 64, 0.24);
+    }
+
+    .br-sheet-handle {
+      width: 2.75rem;
+      height: 4px;
+      margin: 0 auto .9rem;
+      border-radius: 999px;
+      background: #cbd8db;
+    }
+
+    .br-sheet-cabecera {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .br-sheet-eyebrow {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--color-primario);
+    }
+
+    .br-sheet-titulo {
+      margin-top: .15rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--color-primario-oscuro);
+    }
+
+    .br-sheet-panel .br-sheet-cerrar {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      min-height: 0;
+      padding: 0;
+      border: 1px solid #d5e1e3;
+      border-radius: 999px;
+      background: var(--color-fondo);
+      color: var(--color-primario-oscuro);
+      cursor: pointer;
+    }
+
+    .br-sheet-acciones {
+      display: grid;
+      gap: .65rem;
+    }
+
+    .br-sheet-item {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .85rem .95rem;
+      border: 1px solid #d5e1e3;
+      border-radius: 1rem;
+      background: #ffffff;
+      color: var(--color-primario-oscuro);
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+
+    .br-sheet-item:active {
+      transform: scale(0.985);
+      background: #f0f7f7;
+    }
+
+    .br-sheet-item.is-activo {
+      border-color: var(--color-secundario);
+      background: #fffaf3;
+    }
+
+    .br-sheet-badge {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      flex-shrink: 0;
+      border-radius: .85rem;
+    }
+
+    .br-sheet-badge-primario {
+      background: #e6f2f5;
+      color: var(--color-primario);
+    }
+
+    .br-sheet-badge-exito {
+      background: #e5f7e0;
+      color: var(--color-exito);
+    }
+
+    .br-sheet-badge-secundario {
+      background: #fff2e0;
+      color: var(--color-advertencia);
+    }
+
+    .br-sheet-texto {
+      display: grid;
+      gap: .1rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .br-sheet-texto strong {
+      font-size: .95rem;
+      font-weight: 750;
+      color: var(--color-primario-oscuro);
+    }
+
+    .br-sheet-texto small {
+      font-size: .78rem;
+      color: #4c6770;
+    }
+
+    .br-sheet-flecha {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #7c979f;
+      line-height: 1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .fin-contenedor {
+      width: min(100% - 1.5rem, 68rem);
+    }
+
+    .fin-logo-img {
+      height: 2rem;
+      max-width: 9.5rem;
+    }
+
+    .fin-principal {
+      padding-block: 1.15rem 1.75rem;
+    }
+
+    .finanzas h1 {
+      font-size: 1.55rem;
+      margin-bottom: .9rem;
+    }
+
+    /* Tarjeta de saldo consolidado estilo App Bancaria */
+    .fin-saldo {
+      background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      border-radius: 1.25rem;
+      border-left: .4rem solid var(--color-acento);
+      box-shadow: 0 10px 24px rgba(11, 53, 64, 0.18);
+    }
+
+    .fin-saldo h2 {
+      font-size: .875rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .fin-saldo p {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.75rem, 8vw, 2.25rem);
+      color: #ffffff;
+    }
+
+    /* Accesos rápidos en cuadrícula táctil 2x2 */
+    .fin-accesos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+
+    .fin-accesos a {
+      justify-items: center;
+      text-align: center;
+      min-height: 3.25rem;
+      padding: .65rem .5rem;
+      border-radius: .9rem;
+      border-color: #cde0e3;
+      background: #f8fbfb;
+      font-size: .9rem;
+      box-shadow: 0 1px 2px rgba(11, 53, 64, 0.05);
+      transition: transform .12s ease, background .15s ease;
+    }
+
+    .fin-accesos a:active {
+      transform: scale(0.97);
+    }
+
+    /* Tarjetas de cuenta con acento lateral */
+    .fin-cuenta {
+      border-radius: 1.15rem;
+      border-left: 4px solid var(--color-acento);
+      box-shadow: 0 4px 12px rgba(11, 53, 64, 0.06);
+    }
+
+    .fin-cuenta.fin-cuenta-bloqueada {
+      border-left-color: var(--color-error);
+    }
+
+    /* Movimientos: de tabla horizontal a tarjetas apiladas sin scroll horizontal */
+    .fin-tabla-scroll {
+      overflow-x: visible;
+      background: transparent;
+      border: 0;
+    }
+
+    .fin-tabla-scroll table {
+      min-width: 0;
+      display: block;
+    }
+
+    .fin-tabla-scroll thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .fin-tabla-scroll tbody {
+      display: grid;
+      gap: .65rem;
+    }
+
+    .fin-tabla-scroll tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "tipo monto"
+        "fecha cuenta";
+      gap: .3rem .75rem;
+      padding: .85rem .95rem;
+      border: 1px solid #d5e1e3;
+      border-radius: 1rem;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 53, 64, 0.05);
+    }
+
+    .fin-tabla-scroll td {
+      padding: 0;
+      border-top: 0;
+    }
+
+    .fin-tabla-scroll td:nth-child(1) {
+      grid-area: fecha;
+      font-size: .78rem;
+      color: #4c6770;
+    }
+
+    .fin-tabla-scroll td:nth-child(2) {
+      grid-area: tipo;
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--color-primario-oscuro);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .fin-tabla-scroll td:nth-child(3) {
+      grid-area: cuenta;
+      justify-self: end;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #4c6770;
+    }
+
+    .fin-tabla-scroll td:nth-child(4) {
+      grid-area: monto;
+      justify-self: end;
+      text-align: right;
+      font-weight: 800;
+      font-size: .95rem;
+    }
+
+    /* Filtros y paginación táctiles en móvil */
+    .fin-filtros {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 1rem;
+      border-radius: 1.15rem;
+    }
+
+    .fin-filtros label:nth-of-type(1),
+    .fin-filtros label:nth-of-type(2),
+    .fin-filtros button[type="reset"] {
+      grid-column: 1 / -1;
+    }
+
+    .fin-filtros button[type="reset"] {
+      width: 100%;
+      border-radius: 999px;
+      background: #f4f8f8;
+    }
+
+    .fin-paginacion {
+      justify-content: space-between;
+      background: #ffffff;
+      padding: .65rem .85rem;
+      border: 1px solid #d5e1e3;
+      border-radius: 1rem;
+    }
+
+    .fin-paginacion button {
+      min-height: 2.5rem;
+      padding-inline: .9rem;
+      border-radius: 999px;
+    }
+
+    /* Formularios de operaciones y apertura de cuentas cómodos con el pulgar */
+    #form-operacion button[type="submit"],
+    #form-abrir-cuenta button[type="submit"],
+    #buscar-destino {
+      width: 100%;
+      min-height: 3rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+  }
+}

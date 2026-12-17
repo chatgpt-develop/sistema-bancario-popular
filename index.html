@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#104F61" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon/pestaña-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon/pestaña-icon.png" />
+  <title>Banco Raíz · Banca Digital Personas</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body class="finanzas min-h-screen flex flex-col bg-fondo text-primario-oscuro">
+  <a class="fin-salto" href="#contenido">Saltar al contenido</a>
+
+  <!-- Franja superior institucional -->
+  <div class="bg-primario-oscuro text-white/90 text-xs">
+    <div class="fin-contenedor flex flex-wrap items-center justify-between gap-2 py-2">
+      <p class="flex items-center gap-2 font-medium">
+        <span class="inline-block h-2 w-2 rounded-full bg-acento" aria-hidden="true"></span>
+        Personas · Banca Digital Banco Raíz
+      </p>
+      <p class="hidden sm:flex items-center gap-1.5 text-white/75">
+        <svg width="14" height="14" class="h-3.5 w-3.5 text-acento shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        Conexión protegida · Prototipo académico
+      </p>
+    </div>
+  </div>
+
+  <!-- Encabezado principal -->
+  <header class="fin-barra border-b-4 border-acento shadow-sm">
+    <div class="fin-contenedor fin-barra-interior">
+      <a class="fin-marca" href="./index.html">
+        <img src="./assets/img/icono-nav-bar.png" alt="Banco Raíz" class="fin-logo-img" />
+      </a>
+      <nav aria-label="Acceso principal" class="flex items-center gap-3 sm:gap-5 text-sm font-semibold">
+        <a id="nav-login" href="./pages/login.html" class="text-white/90 hover:text-white transition-colors">
+          Iniciar sesión
+        </a>
+        <a
+          id="nav-registro"
+          href="./pages/registro.html"
+          class="inline-flex items-center justify-center rounded-full bg-acento px-4 py-1.5 text-xs sm:text-sm font-extrabold text-primario-oscuro shadow-sm hover:brightness-95 transition"
+        >
+          Crear cuenta
+        </a>
+        <a
+          id="nav-dashboard"
+          href="./pages/dashboard.html"
+          hidden
+          class="inline-flex items-center justify-center rounded-full bg-acento px-4 py-1.5 text-xs sm:text-sm font-extrabold text-primario-oscuro shadow-sm hover:brightness-95 transition"
+        >
+          Ir a mi resumen
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="fin-contenedor fin-principal flex-1 space-y-10 sm:space-y-14">
+    <!-- Hero principal estilo Banco Popular Colombia -->
+    <section
+      aria-labelledby="titulo-hero"
+      class="animate__animated animate__fadeInUp animate__faster relative overflow-hidden rounded-3xl bg-gradient-to-br from-primario via-primario to-primario-oscuro p-6 text-white shadow-lg sm:p-10 lg:p-12"
+    >
+      <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-acento/15 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-20 -left-16 h-60 w-60 rounded-full bg-secundario/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-xs font-bold tracking-wider text-acento ring-1 ring-white/15">
+            <span class="h-1.5 w-1.5 rounded-full bg-acento" aria-hidden="true"></span>
+            ZONA TRANSACCIONAL PERSONAS
+          </span>
+
+          <h1 id="titulo-hero" class="!mt-5 !mb-3 !text-3xl sm:!text-4xl lg:!text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Hoy se puede manejar tu plata fácil, claro y sin filas
+          </h1>
+
+          <div class="mb-5 flex items-center gap-2" aria-hidden="true">
+            <span class="h-1.5 w-16 rounded-full bg-acento"></span>
+            <span class="h-1.5 w-7 rounded-full bg-secundario"></span>
+          </div>
+
+          <p class="max-w-xl text-sm sm:text-base text-white/85 leading-relaxed">
+            Consulta tus cuentas de ahorro y corriente, transfiere entre tus productos o a terceros, revisa tu historial filtrado y controla tu seguridad desde el celular o el computador.
+          </p>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              id="cta-principal"
+              href="./pages/login.html"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-acento px-7 py-3 text-sm sm:text-base font-extrabold text-primario-oscuro shadow-md hover:brightness-95 transition"
+            >
+              Ingresar a Zona Transaccional
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              id="cta-secundario"
+              href="./pages/registro.html"
+              class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm sm:text-base font-bold text-white hover:bg-white/20 transition"
+            >
+              Abrir mi cuenta digital
+            </a>
+          </div>
+        </div>
+
+        <!-- Vista previa tipo App Móvil Banco Raíz -->
+        <div class="lg:col-span-5">
+          <div class="mx-auto max-w-sm rounded-3xl bg-primario-oscuro/85 p-5 ring-1 ring-white/15 shadow-xl">
+            <div class="mb-4 flex items-center justify-between text-xs text-white/75">
+              <span class="font-semibold text-white">Vista rápida · App móvil</span>
+              <span class="rounded-full bg-acento/20 px-2.5 py-0.5 font-bold text-acento">Activa</span>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-r from-primario to-[#0d4251] p-4 border-l-4 border-acento">
+              <p class="text-[11px] uppercase tracking-wider text-white/75">Saldo consolidado</p>
+              <p class="mt-1 text-2xl font-extrabold tracking-tight text-white">COP 6.680.000</p>
+              <p class="mt-1 text-xs text-white/70">Ahorros •••• 0001 · Corriente •••• 0002</p>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs font-bold">
+              <div class="rounded-xl bg-white/10 p-2.5 text-white">Transferir</div>
+              <div class="rounded-xl bg-white/10 p-2.5 text-white">Depositar</div>
+              <div class="rounded-xl bg-white/10 p-2.5 text-white">Retirar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué puedes hacer en Banco Raíz -->
+    <section aria-labelledby="titulo-servicios">
+      <div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-primario">Banca en línea 24/7</p>
+          <h2 id="titulo-servicios" class="!text-2xl font-extrabold text-primario-oscuro">
+            Todo lo que necesitas en un solo lugar
+          </h2>
+        </div>
+        <p class="text-sm text-[#425c65]">Diseñado para web y celular desde cualquier navegador.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-2xl border border-[#d5e1e3] bg-white p-5 shadow-xs">
+          <div class="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#e6f2f5] text-primario">
+            <svg width="20" height="20" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="3" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-primario-oscuro">Cuentas al instante</h3>
+          <p class="mt-1.5 text-sm text-[#425c65]">
+            Abre cuentas de ahorro o corriente con número único y bloquea o desbloquea cuando lo necesites.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[#d5e1e3] bg-white p-5 shadow-xs">
+          <div class="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#e5f7e0] text-exito">
+            <svg width="20" height="20" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 16V4m0 0L3 8m4-4 4 4" />
+              <path d="M17 8v12m0 0 4-4m-4 4-4-4" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-primario-oscuro">Operaciones claras</h3>
+          <p class="mt-1.5 text-sm text-[#425c65]">
+            Deposita, retira y transfiere entre tus cuentas o a terceros con confirmación y comprobante.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[#d5e1e3] bg-white p-5 shadow-xs">
+          <div class="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#fff2e0] text-advertencia">
+            <svg width="20" height="20" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-primario-oscuro">Historial con filtros</h3>
+          <p class="mt-1.5 text-sm text-[#425c65]">
+            Filtra tus movimientos por cuenta, tipo y rango de fechas con paginación cómoda en móvil y PC.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[#d5e1e3] bg-white p-5 shadow-xs">
+          <div class="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#e6f2f5] text-primario">
+            <svg width="20" height="20" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-primario-oscuro">Perfil y seguridad</h3>
+          <p class="mt-1.5 text-sm text-[#425c65]">
+            Actualiza tus datos, cambia tu contraseña validando la clave actual y navega con rutas protegidas.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Aviso académico institucional -->
+    <section
+      aria-label="Aviso de uso académico"
+      class="rounded-2xl border border-[#cfe0e3] bg-white p-5 sm:p-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex items-start gap-3">
+        <span class="mt-1 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-secundario" aria-hidden="true"></span>
+        <p class="text-sm text-[#425c65]">
+          <strong class="text-primario-oscuro">Prototipo académico:</strong>
+          Banco Raíz es una aplicación educativa inspirada en Banco Popular de Colombia. Todos los usuarios, cuentas y saldos son ficticios.
+        </p>
+      </div>
+      <a
+        href="./pages/login.html"
+        class="shrink-0 text-sm font-bold text-primario hover:underline"
+      >
+        Ir al acceso →
+      </a>
+    </section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="bg-primario-oscuro text-white/75 text-xs">
+    <div class="fin-contenedor flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Banco Raíz · Prototipo académico inspirado en Banco Popular de Colombia</p>
+      <p class="text-white/60">Línea de atención simulada · Seguridad Digital</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { estaAutenticado } from "./js/session.js";
+
+    if (estaAutenticado()) {
+      document.getElementById("nav-login")?.setAttribute("hidden", "");
+      document.getElementById("nav-registro")?.setAttribute("hidden", "");
+      document.getElementById("nav-dashboard")?.removeAttribute("hidden");
+
+      const ctaPrincipal = document.getElementById("cta-principal");
+      if (ctaPrincipal) {
+        ctaPrincipal.href = "./pages/dashboard.html";
+        ctaPrincipal.innerHTML = 'Ir a mi resumen <span aria-hidden="true">→</span>';
+      }
+      const ctaSecundario = document.getElementById("cta-secundario");
+      if (ctaSecundario) {
+        ctaSecundario.href = "./pages/perfil.html";
+        ctaSecundario.textContent = "Ver mi perfil";
+      }
+    }
+  </script>
+</body>
+</html>

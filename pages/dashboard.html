@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#104F61">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="../assets/icon/pestaña-icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon/pestaña-icon.png">
+  <title>Resumen | Banco Raíz</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/dashboard.js"></script>
+</head>
+<body class="finanzas min-h-screen flex flex-col bg-fondo text-primario-oscuro">
+  <a class="fin-salto" href="#contenido">Saltar al contenido</a>
+
+  <!-- Franja superior institucional estilo Banco Popular -->
+  <div class="bg-primario-oscuro text-white/90 text-xs">
+    <div class="fin-contenedor flex flex-wrap items-center justify-between gap-2 py-2">
+      <p class="flex items-center gap-2 font-medium">
+        <span class="inline-block h-2 w-2 rounded-full bg-acento" aria-hidden="true"></span>
+        Personas · Zona Transaccional Segura · Resumen
+      </p>
+      <p class="hidden sm:flex items-center gap-1.5 text-white/75">
+        <svg class="h-3.5 w-3.5 text-acento shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        Conexión protegida · Prototipo académico
+      </p>
+    </div>
+  </div>
+
+  <!-- Encabezado principal institucional -->
+  <header class="fin-barra border-b-4 border-acento shadow-sm">
+    <div class="fin-contenedor fin-barra-interior">
+      <a class="fin-marca" href="./dashboard.html" data-mantener-demo>
+        <img src="../assets/img/icono-nav-bar.png" alt="Banco Raíz" class="fin-logo-img">
+      </a>
+      <nav aria-label="Banca personal" class="flex items-center gap-4 text-sm font-semibold">
+        <a href="./dashboard.html" aria-current="page" data-mantener-demo class="text-white">Resumen</a>
+        <a href="./cuentas.html" data-requiere-sesion hidden class="text-white/85 hover:text-white transition-colors">Mis cuentas</a>
+        <a href="./historial.html" data-mantener-demo class="text-white/85 hover:text-white transition-colors">Historial</a>
+        <a href="./perfil.html" data-requiere-sesion hidden class="text-white/85 hover:text-white transition-colors">Mi perfil</a>
+        <button
+          type="button"
+          id="btn-logout"
+          data-logout
+          data-requiere-sesion
+          hidden
+          class="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-transparent px-4 py-1.5 min-h-0 text-xs font-bold text-white hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Cerrar sesión
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="fin-contenedor fin-principal flex-1" id="contenido">
+    <p class="fin-aviso" id="demo" hidden>Modo de prueba con datos ficticios</p>
+    <h1 id="saludo">Resumen de tus cuentas</h1>
+    <p id="estado" role="status">Cargando tu resumen…</p>
+    <button id="reintentar" type="button" hidden>Reintentar</button>
+    <div id="resumen" hidden>
+      <div class="fin-resumen">
+        <section class="fin-saldo" aria-labelledby="titulo-saldo">
+          <h2 id="titulo-saldo">Saldo consolidado</h2>
+          <p id="saldo"></p>
+        </section>
+        <section class="fin-panel" aria-labelledby="titulo-accesos">
+          <h2 id="titulo-accesos">Accesos rápidos</h2>
+          <div class="fin-accesos">
+            <a href="./transferir.html" data-ruta-equipo>Transferir</a>
+            <a href="./depositar.html" data-ruta-equipo>Depositar</a>
+            <a href="./retirar.html" data-ruta-equipo>Retirar</a>
+            <a href="./historial.html" data-mantener-demo>Ver historial</a>
+          </div>
+        </section>
+      </div>
+      <section class="fin-seccion" aria-labelledby="titulo-cuentas">
+        <h2 id="titulo-cuentas">Mis cuentas</h2>
+        <p id="sin-cuentas" hidden>Aún no tienes cuentas para mostrar.</p>
+        <ul class="fin-cuentas" id="cuentas"></ul>
+      </section>
+      <section class="fin-seccion" aria-labelledby="titulo-movimientos">
+        <h2 id="titulo-movimientos">Últimos movimientos</h2>
+        <p id="estado-movimientos" role="status"></p>
+        <button id="reintentar-movimientos" type="button" hidden>Reintentar movimientos</button>
+        <div id="tabla" hidden class="fin-tabla-scroll" role="region" aria-label="Últimos movimientos" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Movimiento</th><th scope="col">Cuenta</th><th scope="col">Monto</th></tr></thead>
+            <tbody id="movimientos"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="bg-primario-oscuro text-white/75 text-xs">
+    <div class="fin-contenedor flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Banco Raíz · Prototipo académico inspirado en Banco Popular de Colombia</p>
+      <p class="text-white/60">Línea de atención simulada · Seguridad Digital</p>
+    </div>
+  </footer>
+</body>
+</html>
